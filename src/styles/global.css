@@ -264,3 +264,11 @@ a:hover { color: var(--accent-text); }
   .steps li::before { left: 65px; }
   .steps li::after { left: 60px; }
 }
+
+/* Tabellen in Beiträgen: Linien wie im übrigen Blatt, Kopfzeile in der Mono-Schrift. */
+.prose table { width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 15px; line-height: 1.45; border-bottom: 1px solid var(--line); }
+.prose th { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 16px 8px 0; }
+.prose td { border-top: 1px solid var(--line); padding: 10px 16px 10px 0; vertical-align: top; }
+.prose th:last-child, .prose td:last-child { padding-right: 0; }
+.prose td code { white-space: nowrap; }
+@media (max-width: 560px) { .prose table { display: block; overflow-x: auto; } .prose td { min-width: 96px; } .prose td:nth-child(2) { min-width: 170px; } }
