@@ -1,5 +1,5 @@
 ---
-title: "Rezepte importieren, und Tests, die Claude selbst fährt"
+title: "Rezept-Import und Playwright-Tests für mise-en-place"
 description: "Import von Webseiten und aus PDFs, dazu Playwright-Tests mit einer eigenen Anmeldung für Testläufe."
 date: 2026-05-03
 project: mise-en-place

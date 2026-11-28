@@ -1,5 +1,5 @@
 ---
-title: "Das Telefon klingelt"
+title: "Klingel fürs KI-Telefon: H-Brücke und 25 Hz"
 description: "Der Wecker im FeTAp 611 braucht 25 Hertz Wechselspannung. Seit dem 29. Juli bekommt er sie vom Raspberry Pi."
 date: 2026-07-29
 project: ki-telefon

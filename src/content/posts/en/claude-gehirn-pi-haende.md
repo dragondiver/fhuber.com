@@ -1,5 +1,5 @@
 ---
-title: "Claude is the brain, the Pi provides the hands"
+title: "Home agent: an MCP server on the Pi and a queue"
 description: "The home agent was first meant to be an agent of its own on a Raspberry Pi. It ended up as an MCP server and a queue."
 date: 2026-08-12
 project: heim-agent

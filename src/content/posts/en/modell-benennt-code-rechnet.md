@@ -1,5 +1,5 @@
 ---
-title: "The model names, the code does the maths"
+title: "Shopping list: a function adds up the quantities"
 description: "The mise-en-place shopping list got its sums wrong as long as a language model added up the quantities. Since 11 May a function does it."
 date: 2026-05-11
 project: mise-en-place

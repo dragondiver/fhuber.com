@@ -1,5 +1,5 @@
 ---
-title: "A recipe app in two hours"
+title: "The recipe app mise-en-place: first version with Claude Code"
 description: "My first try at vibe coding: Claude Code builds a recipe manager, and three evenings later it is online."
 date: 2026-04-18
 project: mise-en-place

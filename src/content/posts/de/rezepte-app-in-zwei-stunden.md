@@ -1,5 +1,5 @@
 ---
-title: "Eine Rezepte-App in zwei Stunden"
+title: "Rezepte-App mise-en-place: erster Stand mit Claude Code"
 description: "Mein erster Versuch mit Vibe Coding: Claude Code baut eine Rezeptverwaltung, drei Abende später läuft sie im Netz."
 date: 2026-04-18
 project: mise-en-place

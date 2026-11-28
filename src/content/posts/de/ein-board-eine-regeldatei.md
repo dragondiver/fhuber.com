@@ -1,5 +1,5 @@
 ---
-title: "Ein Board, eine Regeldatei, sechs Repos"
+title: "Ein gemeinsames Board und gemeinsame Regeln für sechs Repos"
 description: "Im Spätsommer waren aus einer Rezepte-App sechs Projekte geworden. Seit dem 27. September gelten in allen dieselben Regeln für Claude."
 date: 2026-09-27
 ---

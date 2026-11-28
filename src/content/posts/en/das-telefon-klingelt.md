@@ -1,5 +1,5 @@
 ---
-title: "The phone rings"
+title: "A ringer for the AI phone: H-bridge and 25 Hz"
 description: "The bell in the FeTAp 611 needs 25 hertz alternating voltage. Since 29 July it gets that from the Raspberry Pi."
 date: 2026-07-29
 project: ki-telefon

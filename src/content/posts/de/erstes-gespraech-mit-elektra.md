@@ -1,5 +1,5 @@
 ---
-title: "Erstes Gespräch mit Elektra"
+title: "Elektra: Sprachgerät mit ESP32-S3 und rundem Display"
 description: "Ein ESP32-S3 mit rundem Display wird zum Sprachgerät fürs Wohnzimmer. Am 5. September hat es zum ersten Mal geantwortet."
 date: 2026-09-05
 project: elektra

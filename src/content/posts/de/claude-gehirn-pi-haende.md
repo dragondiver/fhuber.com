@@ -1,5 +1,5 @@
 ---
-title: "Claude ist das Gehirn, der Pi liefert die Hände"
+title: "Heim-Agent: ein MCP-Server auf dem Pi und eine Warteschlange"
 description: "Der Heim-Agent sollte erst ein eigener Agent auf einem Raspberry Pi werden. Am Ende ist er ein MCP-Server und eine Warteschlange."
 date: 2026-08-12
 project: heim-agent

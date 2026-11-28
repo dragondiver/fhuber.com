@@ -1,5 +1,5 @@
 ---
-title: "Das Modell benennt, der Code rechnet"
+title: "Einkaufsliste: Eine Funktion addiert die Mengen"
 description: "Die Einkaufsliste von mise-en-place hat sich verrechnet, solange ein Sprachmodell die Mengen addierte. Seit dem 11. Mai rechnet eine Funktion."
 date: 2026-05-11
 project: mise-en-place

@@ -1,5 +1,5 @@
 ---
-title: "Importing recipes, and tests Claude runs itself"
+title: "Recipe import and Playwright tests for mise-en-place"
 description: "Import from websites and PDFs, plus Playwright tests with a login route of their own."
 date: 2026-05-03
 project: mise-en-place

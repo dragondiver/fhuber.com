@@ -1,5 +1,5 @@
 ---
-title: "First conversation with Elektra"
+title: "Elektra: a voice device with an ESP32-S3 and a round display"
 description: "An ESP32-S3 with a round display becomes a voice device for the living room. On 5 September it answered for the first time."
 date: 2026-09-05
 project: elektra

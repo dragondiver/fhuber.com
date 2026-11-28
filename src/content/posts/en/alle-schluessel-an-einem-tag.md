@@ -1,5 +1,5 @@
 ---
-title: "Every key in one day"
+title: "Rotating keys after the Railway incident"
 description: "After an incident at Railway I replaced every secret stored there on 22 October: six keys and three database passwords."
 date: 2026-10-22
 ---

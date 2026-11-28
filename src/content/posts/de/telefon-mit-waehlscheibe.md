@@ -1,5 +1,5 @@
 ---
-title: "Ein Wählscheibentelefon für die KI"
+title: "KI-Telefon: ein FeTAp 611 an der OpenAI Realtime API"
 description: "Ein FeTAp 611 von Kleinanzeigen, die OpenAI Realtime API und am ersten Abend ein Werkzeug für die Einkaufsliste."
 date: 2026-06-02
 project: ki-telefon

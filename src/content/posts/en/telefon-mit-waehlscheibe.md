@@ -1,5 +1,5 @@
 ---
-title: "A rotary phone for the AI"
+title: "AI phone: a FeTAp 611 on the OpenAI Realtime API"
 description: "A FeTAp 611 from the classifieds, the OpenAI Realtime API and, on the first evening, a tool for the shopping list."
 date: 2026-06-02
 project: ki-telefon
