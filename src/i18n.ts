@@ -18,6 +18,7 @@ export const t = {
     later: "Später",
     draft: "Entwurf",
     projectPage: "Projektseite",
+    repoLink: "Repo auf GitHub",
     timeline: "Chronik",
     readMore: "Weiterlesen",
     otherLang: "English",
@@ -39,6 +40,7 @@ export const t = {
     later: "Later",
     draft: "Draft",
     projectPage: "Project page",
+    repoLink: "Repo on GitHub",
     timeline: "Timeline",
     readMore: "Read",
     otherLang: "Deutsch",
@@ -51,12 +53,13 @@ export const t = {
 
 // Projekte auf der Startseite, in der Reihenfolge, in der sie begonnen haben.
 // `key` steht im Kopf eines Beitrags als `project:` und verbindet beide.
-// Links zeigen auf die öffentlichen Repos/Seiten.
+// `url` zeigt auf die Projektseite, `repo` auf das öffentliche Repo bei GitHub (null, wenn es privat ist).
 export const projects = [
   {
     key: "mise-en-place",
     name: "Mise en Place",
     url: null,
+    repo: null,
     de: "Rezepte und Einkaufsliste für die Familie.",
     en: "Recipes and shopping list for the family.",
   },
@@ -64,6 +67,7 @@ export const projects = [
     key: "ki-telefon",
     name: "KI-Telefon",
     url: "https://dragondiver.github.io/ki-telefon/projekt/",
+    repo: "https://github.com/dragondiver/ki-telefon",
     de: "Ein altes Telefon, mit dem man mit einer KI spricht.",
     en: "An old telephone you can talk to an AI with.",
   },
@@ -71,6 +75,7 @@ export const projects = [
     key: "heim-agent",
     name: "Heim-Agent",
     url: null,
+    repo: null,
     de: "Warteschlange und MCP-Server, über die Claude im Haus etwas erledigt.",
     en: "Queue and MCP server that let Claude get things done at home.",
   },
@@ -78,6 +83,7 @@ export const projects = [
     key: "elektra",
     name: "Elektra",
     url: "https://github.com/dragondiver/elektra",
+    repo: "https://github.com/dragondiver/elektra",
     de: "Ein Sprachgerät mit rundem Display fürs Wohnzimmer.",
     en: "A voice device with a round display for the living room.",
   },
@@ -85,6 +91,7 @@ export const projects = [
     key: "status-display",
     name: "Status-Display",
     url: "https://github.com/dragondiver/status-display",
+    repo: "https://github.com/dragondiver/status-display",
     de: "Arbeitsstatus, Agenten und Pull Requests auf dem Schreibtisch.",
     en: "Work status, agents and pull requests on the desk.",
   },
@@ -92,6 +99,7 @@ export const projects = [
     key: "kuechen-display",
     name: "Küchen-Display",
     url: "https://dragondiver.github.io/kuechen-display/",
+    repo: "https://github.com/dragondiver/kuechen-display",
     de: "Ein Display für die Küche mit Sprachsteuerung.",
     en: "A voice-controlled display for the kitchen.",
   },

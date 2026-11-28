@@ -16,6 +16,7 @@ const filterCss = filterable
   .map(
     (p) => `.legend:has(#f-${p.key}:checked) h2 .sel::after{content:"${projectOf(p.key)!.nr} ${p.name}"}
 .home:has(#f-${p.key}:checked) .post-row:not([data-p="${p.key}"]){display:none}
+.home:has(#f-${p.key}:checked) .posts-head a[data-p="${p.key}"]{display:inline}
 @media (hover:hover){.home:has(#f-alle:checked):has(.legend li[data-p="${p.key}"] label:hover) .post-row:not([data-p="${p.key}"]){opacity:.28}}`,
   )
   .join("\n");
@@ -67,7 +68,13 @@ const filterCss = filterable
       </ol>
     </aside>
     <section class="posts" id="beitraege" aria-labelledby="h-posts">
-      <h2 id="h-posts" class="section-label mono">{s.sectionPosts}</h2>
+      {/* Neben der Überschrift steht der Link zum Repo des gewählten Projekts, wenn es öffentlich ist. */}
+      <div class="posts-head">
+        <h2 id="h-posts" class="section-label mono">{s.sectionPosts}</h2>
+        {filterable.filter((p) => p.repo).map((p) => (
+          <a class="mono" data-p={p.key} href={p.repo}>{s.repoLink} ↗</a>
+        ))}
+      </div>
       {posts.length === 0 && <p>{s.noPosts}</p>}
       {posts.map((post) => {
         const project = projectOf(post.data.project);

@@ -61,6 +61,9 @@ a:hover { color: var(--accent-text); }
 }
 
 .section-label { margin: 0 0 20px; }
+.posts-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.posts-head a { display: none; text-decoration: none; }
+.posts-head a:hover { color: var(--accent-text); }
 
 /* Startseite: links die Chronik, rechts die Projekte als Legende. */
 .home { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-bottom: 72px; }
