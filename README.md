@@ -15,4 +15,6 @@ npm run build    # prüft Übersetzungen und baut nach dist/
 - Gestaltung: `src/styles/global.css` (Instrument Sans, IBM Plex Mono, Orange als einziger Akzent)
 
 Die Schriften kommen aus npm (`@fontsource…`) und werden von der Seite selbst
-ausgeliefert. Kein Aufruf zu Google Fonts, keine Cookies, kein Tracking.
+ausgeliefert. Kein Aufruf zu Google Fonts, keine Cookies. Seitenaufrufe zählt
+GoatCounter, ohne Cookies und ohne IP-Adressen: [docs/goatcounter.md](docs/goatcounter.md),
+für Leser auf `/datenschutz/` und `/en/privacy/`.

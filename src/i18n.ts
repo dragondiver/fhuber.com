@@ -25,6 +25,7 @@ export const t = {
     otherLang: "English",
     allPosts: "Alle Beiträge",
     footer: "Kornwestheim",
+    privacy: "Datenschutz",
     rssTitle: "Florian Huber",
     rssDescription: "Beiträge von Florian Huber",
   },
@@ -48,6 +49,7 @@ export const t = {
     otherLang: "Deutsch",
     allPosts: "All posts",
     footer: "Kornwestheim, Germany",
+    privacy: "Privacy",
     rssTitle: "Florian Huber",
     rssDescription: "Posts by Florian Huber",
   },
@@ -131,9 +133,12 @@ export function nameOf(p: { name: string; nameEn?: string }, lang: Lang) {
   return lang === "en" && p.nameEn ? p.nameEn : p.name;
 }
 
+// Seitenaufrufe zählt GoatCounter unter https://<code>.goatcounter.com (docs/goatcounter.md).
+export const goatcounter = "fhuber";
+
 export const paths = {
-  de: { home: "/", post: (slug: string) => `/blog/${slug}/`, about: "/ueber/", work: "/arbeitsweise/" },
-  en: { home: "/en/", post: (slug: string) => `/en/blog/${slug}/`, about: "/en/about/", work: "/en/how-i-work/" },
+  de: { home: "/", post: (slug: string) => `/blog/${slug}/`, about: "/ueber/", work: "/arbeitsweise/", privacy: "/datenschutz/" },
+  en: { home: "/en/", post: (slug: string) => `/en/blog/${slug}/`, about: "/en/about/", work: "/en/how-i-work/", privacy: "/en/privacy/" },
 };
 
 export function formatDate(d: Date, lang: Lang) {
