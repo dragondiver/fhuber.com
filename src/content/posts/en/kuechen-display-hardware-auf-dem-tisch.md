@@ -11,9 +11,15 @@ On 17 October the hardware was ordered: a Raspberry Pi 5 with a fan, an 8-inch d
 
 The Pi was running on 21 October. The same day it got a battery watchdog. Without it the Pi runs until the cells are empty and then goes off hard. The watchdog reads the cell voltages every two seconds and shuts the Pi down when a cell drops below 3150 mV and no charger is plugged in after 60 seconds.
 
+![A Raspberry Pi 5 with a silver heat sink and fan on a HAT with battery cells, with two orange ribbon cables running over it](../de/kuechen-display-hardware-auf-dem-tisch-pi-stapel.jpg "schmal: The Pi 5 with its fan on the battery HAT, 29 October.")
+
 The display was running on 29 October. At first it stayed black: besides the ribbon cable it needs 5 volts through a four-pin header.
 
+![The blue circuit board on the back of the display with an orange ribbon cable plugged in, and next to it four single wires in yellow, blue, green and violet leading to the Pi](../de/kuechen-display-hardware-auf-dem-tisch-display-rueckseite.jpg "schmal: The back of the display with the ribbon cable and the single wires to the Pi.")
+
 The same day the idle screen from the draft ran in kiosk Chromium for the first time. Since 18 October it had been open whether the glass effect runs smoothly on the Pi. The measurement was 56 frames per second while paging and 59 at rest, also while the camera recognises gestures. The Pi evaluates the gestures itself, and pictures do not leave the device.
+
+![The display stands on the desk and shows the drawn landscape with a glass card, in front of it the Pi stack on four blue battery cells with lit LEDs, and the black microphone board on the left](../de/kuechen-display-hardware-auf-dem-tisch-in-betrieb.jpg "The display running, in front of it the Pi on the four battery cells and the microphone board. Taken on 19 November.")
 
 The microphone board arrived on 7 November.
 
@@ -25,6 +31,8 @@ The microphone board arrived on 7 November.
 ![Black circuit board from above with the labels USB-C, SPEAKER, MIC and PWR 12V, a green screw terminal and a lit green LED](../de/kuechen-display-hardware-auf-dem-tisch-board.jpg "schmal: The main board of the XVF3800 with its connectors.")
 
 The Pi only sees it on a USB-A port. On USB-C the LED lights up, but no device shows up. For the test, each of the four microphones was tapped with a fingernail, one after the other. Each tap is loudest on a different channel, so all four come through.
+
+![The narrow black microphone bar held between two fingers, seen from the component side: two small golden microphones and in the middle the socket with the white ribbon cable](../de/kuechen-display-hardware-auf-dem-tisch-mikrofonleiste.jpg "schmal: The microphone bar from the component side, with two of the four microphones and the socket for the ribbon cable.")
 
 | Tap | Channel 2 | Channel 3 | Channel 4 | Channel 5 |
 |---|---|---|---|---|
