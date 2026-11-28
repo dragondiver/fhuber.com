@@ -31,3 +31,5 @@ On 8 June at 9:02 pm the first conversation ran through the handset. This is how
 ```
 
 Number one is Hein, the fishmonger from Hamburg, one of the nine roles. He answered with “Moin moin, hier ist Hein”.
+
+![The orange rotary phone FeTAp 611 with the handset on the hook, seen from above at an angle, with a label in the dial showing the emergency numbers 112 and 110 and a handwritten number](../de/ki-telefon-auf-dem-raspberry-pi-fertig.jpg "schmal: The phone in November, screwed shut again.")

@@ -31,3 +31,5 @@ Am 8. Juni um 21:02 Uhr lief das erste Gespräch über den Hörer. Im Protokoll 
 ```
 
 Die Eins ist Hein, der Hamburger Fischhändler, eine der neun Rollen. Er meldete sich mit „Moin moin, hier ist Hein“.
+
+![Das orange Wählscheibentelefon FeTAp 611 mit aufgelegtem Hörer schräg von oben, in der Wählscheibe ein Schild mit den Notrufnummern 112 und 110 und einer handschriftlichen Nummer](./ki-telefon-auf-dem-raspberry-pi-fertig.jpg "schmal: Das Telefon im November, wieder zugeschraubt.")
