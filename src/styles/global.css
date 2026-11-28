@@ -19,7 +19,7 @@
     --ink: #ecece6;
     --ink-2: #c4c4bd;
     --muted: #9a9a93;
-    --line: #ecece6;
+    --line: #9c9c95;
     --accent-text: #f0805f;
     --code-bg: #232321;
   }
@@ -67,7 +67,6 @@ a:hover { color: var(--accent-text); }
 .posts { grid-column: 1 / span 8; display: grid; grid-template-columns: subgrid; align-content: start; }
 .posts > * { grid-column: 1 / -1; }
 .post-row { display: grid; grid-template-columns: subgrid; row-gap: 8px; border-top: 1px solid var(--line); padding-block: 24px; transition: opacity 0.2s ease-out; }
-.post-row:last-child { border-bottom: 1px solid var(--line); }
 .post-row .date { grid-column: span 2; padding-top: 6px; display: flex; flex-direction: column; gap: 4px; }
 .post-row .date time { color: var(--ink-2); }
 .post-row .main { grid-column: span 6; }
@@ -75,31 +74,42 @@ a:hover { color: var(--accent-text); }
 .post-row h3 a { text-decoration: none; }
 .post-row p { margin: 10px 0 0; color: var(--ink-2); max-width: 620px; }
 
-.legend { grid-column: 10 / span 3; align-self: start; position: sticky; top: 24px; }
+.posts { border-bottom: 1px solid var(--line); }
+/* Die Legende steht im Quelltext vor den Beiträgen (Tastatur erreicht den Filter zuerst), im Raster rechts. */
+.posts { grid-row: 1; }
+.legend { grid-column: 10 / span 3; grid-row: 1; align-self: start; }
+/* Stehen bleiben nur, wenn die Liste ganz ins Fenster passt. */
+@media (min-height: 700px) and (min-width: 1001px) { .legend { position: sticky; top: 20px; } }
 .legend ol { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
-.legend li { border-top: 1px solid var(--line); }
-.legend li > * { display: grid; grid-template-columns: 34px 1fr; column-gap: 8px; padding-block: 14px; text-decoration: none; }
-.legend li .mono { padding-top: 5px; }
+.legend li { border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; align-items: start; }
+.legend label, .legend .plain { display: grid; grid-template-columns: 34px 1fr auto; column-gap: 8px; align-items: start; padding-block: 10px; min-height: 44px; }
+.legend label { cursor: pointer; }
+.legend input { position: absolute; opacity: 0; pointer-events: none; }
+#legend-open { display: none; }
+.legend h2 .sel { display: none; }
+@media (max-width: 760px) { .legend h2 .sel { display: inline; } }
+.legend li .mono { padding-top: 4px; }
 .legend .what { font-size: 15px; line-height: 1.4; color: var(--ink-2); }
-.legend strong { display: block; font-size: 19px; font-weight: 600; color: var(--ink); }
+.legend strong { display: block; font-size: 18px; font-weight: 600; color: var(--ink); }
 .legend .desc { display: block; }
-.legend .out { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-.legend a:hover strong, .legend a:hover .out { color: var(--accent-text); }
-
-/* Zeiger auf einem Projekt: seine Beiträge bleiben, die anderen treten zurück. */
-@media (hover: hover) {
-  .home:has(.legend li[data-p="mise-en-place"]:hover) .post-row:not([data-p="mise-en-place"]),
-  .home:has(.legend li[data-p="ki-telefon"]:hover) .post-row:not([data-p="ki-telefon"]),
-  .home:has(.legend li[data-p="heim-agent"]:hover) .post-row:not([data-p="heim-agent"]),
-  .home:has(.legend li[data-p="elektra"]:hover) .post-row:not([data-p="elektra"]),
-  .home:has(.legend li[data-p="status-display"]:hover) .post-row:not([data-p="status-display"]) { opacity: 0.28; }
-  /* Küchen-Display fehlt hier, solange es keinen Beitrag dazu gibt: sonst verblasst alles. */
-}
+/* Ohne Beiträge: sichtbar nicht wählbar. */
+.legend .plain strong { font-weight: 400; color: var(--muted); }
+.legend .plain .what { color: var(--muted); }
+.legend .out { display: grid; place-items: center; width: 36px; min-height: 44px; margin-right: -8px; text-decoration: none; }
+.legend .out:hover { color: var(--accent-text); }
+.legend label:hover strong { color: var(--accent-text); }
+/* Gewählt: der Punkt aus dem Kopf der Seite wandert an die Zeile. */
+.legend li:has(input:checked) > label > .mono:first-of-type { color: var(--accent-text); }
+.legend li:has(input:checked) strong::after { content: ""; display: inline-block; width: 9px; height: 9px; margin-left: 8px; border-radius: 50%; background: var(--accent); }
+.legend label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+.post-row .date label { cursor: pointer; }
+.post-row .date label:hover { color: var(--accent-text); }
 @media (prefers-reduced-motion: reduce) { .post-row { transition: none; } }
 
 @media (max-width: 1000px) {
   .posts, .legend { grid-column: 1 / -1; }
-  .legend { order: -1; position: static; margin-bottom: 48px; }
+  .posts, .legend { grid-row: auto; }
+  .legend { margin-bottom: 48px; }
   .legend ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); column-gap: 24px; }
   .post-row .date { grid-column: span 3; }
   .post-row .main { grid-column: span 9; }
@@ -107,23 +117,42 @@ a:hover { color: var(--accent-text); }
 @media (max-width: 760px) {
   .post-row .date, .post-row .main { grid-column: 1 / -1; padding: 0; }
   .post-row .date { flex-direction: row; gap: 16px; }
-  /* Auf dem Handy nur die Namen, damit die Beiträge nicht nach unten rutschen. */
-  .legend { margin-bottom: 40px; }
-  .legend ol { grid-template-columns: 1fr 1fr; column-gap: 16px; }
-  .legend li > * { padding-block: 10px; grid-template-columns: 28px 1fr; }
+  /* Auf dem Handy ist die Projektliste eine Zeile, die aufklappt: der erste Beitrag bleibt oben. */
+  .hero { padding-block: 32px 28px; }
+  .legend { margin-bottom: 32px; }
+  #legend-open { display: block; }
+  .legend h2 { margin: 0; border-block: 1px solid var(--line); }
+  .legend h2 label { display: flex; justify-content: space-between; align-items: center; min-height: 44px; cursor: pointer; }
+  .legend h2 .sel { margin-left: auto; margin-right: 14px; color: var(--accent-text); }
+  .legend h2 label::after { content: "+"; font-size: 18px; letter-spacing: 0; color: var(--ink); }
+  .legend:has(#legend-open:checked) h2 label::after { content: "–"; }
+  .legend:has(#legend-open:focus-visible) h2 { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .legend ol { display: none; }
+  .legend:has(#legend-open:checked) ol { display: block; }
+  .legend:has(#legend-open:checked) h2 { border-bottom: 0; }
+  .legend label, .legend .plain { grid-template-columns: 28px 1fr auto; align-items: center; padding-block: 6px; }
+  .legend li .mono { padding-top: 0; }
   .legend .desc { display: none; }
-  .legend strong { font-size: 17px; }
 }
 
 /* Beitrag */
 .article-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-block: clamp(48px, 8vw, 96px) 40px; border-bottom: 1px solid var(--line); }
 .article-head .label { grid-column: span 2; padding-top: 14px; }
 .article-head .body { grid-column: span 9; }
-/* Lange Wörter wie „Wählscheibentelefon“ trennen statt über den Rand laufen. */
-.article-head h1, .post-row h3, .hero h1 { overflow-wrap: break-word; hyphens: auto; }
+/* Keine Silbentrennung in Überschriften: sie zerreißt kurze Wörter („ei-nem“). Auf dem Handy ist die
+   Schrift so bemessen, dass auch „Wählscheibentelefon“ in eine Zeile passt; overflow-wrap ist nur das Netz. */
+.article-head h1, .post-row h3, .hero h1 { overflow-wrap: break-word; hyphens: manual; text-wrap: balance; }
 .article-head h1 { margin: 0; font-size: clamp(38px, 6vw, 72px); line-height: 1.02; font-weight: 600; letter-spacing: -0.03em; }
 .article-head p { margin: 20px 0 0; font-size: 21px; color: var(--ink-2); max-width: 680px; }
 @media (max-width: 760px) { .article-head .label, .article-head .body { grid-column: 1 / -1; padding: 0 0 12px; } }
+@media (max-width: 560px) {
+  .article-head { padding-block: 36px 28px; }
+  .article-head h1 { font-size: clamp(29px, 8.8vw, 38px); }
+  .article-head p { font-size: 18px; margin-top: 14px; }
+  .site-head .wrap { padding-block: 20px; }
+  .site-nav { gap: 8px 14px; }
+  .site-nav.mono { letter-spacing: 0.03em; }
+}
 
 .prose { max-width: 700px; margin-left: calc((100% - 24px * 11) / 12 * 2 + 24px * 2); padding-block: 48px 96px; }
 @media (max-width: 760px) { .prose { margin-left: 0; } }
@@ -139,12 +168,44 @@ a:hover { color: var(--accent-text); }
   .prose pre.astro-code, .prose pre.astro-code span { color: var(--shiki-dark) !important; }
 }
 .prose img { max-width: 100%; height: auto; }
-.prose hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0 0; }
-.neighbours { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
-.neighbours a { display: block; padding-block: 20px; text-decoration: none; font-weight: 600; font-size: 20px; line-height: 1.25; }
+/* Abbildungen: immer spaltenbreit, mit Linie wie alles andere, Unterschrift in Mono. */
+.prose figure { margin: 36px 0; }
+.prose figure img { display: block; width: 100%; border: 1px solid var(--line); }
+.prose figcaption { margin-top: 10px; font-family: var(--mono); font-size: 13px; line-height: 1.5; color: var(--muted); }
+/* Kleine Vorlagen (Bildschirmfoto einer Mail, Detailfoto): Bild links, Unterschrift als Randnotiz daneben. */
+.prose figure.narrow { display: grid; grid-template-columns: 3fr 2fr; column-gap: 24px; align-items: end; }
+.prose figure.narrow figcaption { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); }
+@media (max-width: 560px) {
+  .prose figure.narrow { display: block; }
+  .prose figure.narrow figcaption { margin-top: 10px; padding: 0; border: 0; }
+}
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
+/* Chronik: die eine Navigation am Beitragsende. Alle Beiträge als Punkte auf einer Linie, nach Datum
+   verteilt, darunter jeweils der Tag. Der aktuelle Punkt ist orange, die des gleichen Projekts gefüllt. */
+.chronik { margin: 56px 0 0; border-top: 1px solid var(--line); padding-top: 16px; }
+.chronik .head { display: flex; justify-content: space-between; margin: 0; }
+.chronik ol { list-style: none; margin: 30px 11px 0; padding: 0; position: relative; height: 104px; }
+.chronik ol::before { content: ""; position: absolute; left: -11px; right: -11px; top: 21px; border-top: 1px solid var(--line); }
+.chronik li { position: absolute; top: 0; margin: 0; width: 22px; height: 104px; transform: translateX(-50%); }
+.chronik li a { display: block; width: 100%; height: 100%; text-decoration: none; }
+.chronik li a::before { content: ""; position: absolute; left: 50%; top: 21px; width: 11px; height: 11px; margin: -6px 0 0 -6px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); transition: transform 0.15s ease-out; }
+.chronik .same a::before { background: var(--ink); }
+.chronik .here a::before { background: var(--accent); border-color: var(--accent); width: 15px; height: 15px; margin: -8px 0 0 -8px; }
+.chronik li a:hover::before, .chronik li a:focus-visible::before { transform: scale(1.45); }
+.chronik .tick { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); writing-mode: vertical-rl; font-family: var(--mono); font-size: 13px; line-height: 1; color: var(--muted); }
+.chronik .here .tick { color: var(--accent-text); }
+.chronik li a:hover .tick { color: var(--ink); }
+.chronik .tip { position: absolute; left: 50%; bottom: calc(100% - 4px); transform: translateX(-50%); white-space: nowrap; font-family: var(--mono); font-size: 13px; color: var(--ink); background: var(--paper); padding: 2px 6px; border: 1px solid var(--line); opacity: 0; pointer-events: none; z-index: 1; }
+.chronik li:nth-child(-n+3) .tip { left: -11px; transform: none; }
+.chronik li:nth-last-child(-n+3) .tip { left: auto; right: -11px; transform: none; }
+.chronik li a:hover .tip, .chronik li a:focus-visible .tip { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .chronik li a::before { transition: none; } }
+@media (max-width: 760px) { .chronik .tip { display: none; } }
+.neighbours { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; border-top: 1px solid var(--line); margin-top: 4px; }
+.neighbours a { display: block; padding-block: 16px 0; text-decoration: none; font-weight: 600; font-size: 18px; line-height: 1.25; overflow-wrap: break-word; text-wrap: balance; }
 .neighbours a .mono { display: block; margin-bottom: 6px; font-weight: 400; }
 .neighbours .later { text-align: right; }
-@media (max-width: 560px) { .neighbours { grid-template-columns: 1fr; } .neighbours .later { text-align: left; border-top: 1px solid var(--line); } }
+@media (max-width: 560px) { .neighbours { grid-template-columns: 1fr; } .neighbours .later { text-align: left; } }
 
 /* Fuß */
 .site-foot { border-top: 1px solid var(--line); }

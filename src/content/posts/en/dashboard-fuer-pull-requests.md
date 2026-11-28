@@ -9,7 +9,7 @@ The status display shows one line: "3 to review". It did not say which three. So
 
 The window has three columns. On the left are the sections and the repos, in the middle the list, on the right the details of the selected pull request: author, reviews, CI status, number of changed files and whether it is free of conflicts. The sections are "Waiting for you", "Code owner reviews", "Your PRs" and "Already approved". The running agents are listed below them.
 
-![The dashboard on 28 November 2026: three draft PRs of my own in kuechen-display, on the right the details of the selected one with "3 of 3 green"](../de/dashboard-fuer-pull-requests-fenster.png)
+![The dashboard on 28 November 2026: three draft PRs of my own in kuechen-display, on the right the details of the selected one with "3 of 3 green"](../de/dashboard-fuer-pull-requests-fenster.png "The dashboard on 28 November 2026.")
 
 The counting had to be tightened a few times. A review someone asks me for counts differently from one that falls to me as code owner. Drafts do not count as open PRs of my own, and a red CI on a draft is not an alarm.
 

@@ -6,7 +6,7 @@ date: 2026-10-22
 
 On 22 October an email arrived from Railway, where my recipe app runs.
 
-![Excerpt from Railway's email: an unauthorized third party may have accessed encrypted environment variables and decrypted some of them. The advice is to revoke and reissue everything stored there.](../de/alle-schluessel-an-einem-tag-mail.png)
+![Excerpt from Railway's email: an unauthorized third party may have accessed encrypted environment variables and decrypted some of them. The advice is to revoke and reissue everything stored there.](../de/alle-schluessel-an-einem-tag-mail.png "schmal: From Railway's email, 22 October 2026.")
 
 Three services were running in the Railway project at the time: the recipe app, the web page of the language course, and Postgres. I assumed that every variable there could have been read, and replaced all of them.
 

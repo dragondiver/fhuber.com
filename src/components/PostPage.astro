@@ -1,7 +1,7 @@
 ---
 import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
-import { t, paths, projectOf, formatDate, type Lang } from "../i18n";
+import { t, paths, projectOf, formatDate, shortDate, type Lang } from "../i18n";
 import { postsFor, slugOf, type Post } from "../posts";
 
 interface Props { lang: Lang; post: Post }
@@ -16,11 +16,22 @@ const all = await postsFor(lang);
 const at = all.findIndex((p) => p.id === post.id);
 const later = at > 0 ? all[at - 1] : null;
 const earlier = at >= 0 && at < all.length - 1 ? all[at + 1] : null;
+// Chronik-Leiste: Lage jedes Beitrags nach Datum, mit Mindestabstand, damit sich nahe Tage nicht decken.
+const old = [...all].reverse();
+const t0 = old[0].data.date.getTime();
+const span = Math.max(1, old[old.length - 1].data.date.getTime() - t0);
+const gap = 100 / 14;
+const pos: number[] = [];
+old.forEach((p, i) => {
+  const raw = ((p.data.date.getTime() - t0) / span) * 100;
+  pos.push(i === 0 ? raw : Math.max(raw, pos[i - 1] + gap));
+});
+const scale = pos[pos.length - 1] > 100 ? 100 / pos[pos.length - 1] : 1;
 ---
 <Base lang={lang} title={post.data.title} description={post.data.description} alt={paths[other].post(slug)} current="posts">
   <article>
     <header class="article-head wrap">
-      <div class="label mono"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>{project && <><br />{project.nr} {project.name}</>}</div>
+      <div class="label mono"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>{project && <><br /><a href={`${paths[lang].home}#p-${project.key}`}>{project.nr} {project.name}</a></>}</div>
       <div class="body">
         <h1>{post.data.title}</h1>
         <p>{post.data.description}</p>
@@ -29,16 +40,31 @@ const earlier = at >= 0 && at < all.length - 1 ? all[at + 1] : null;
     <div class="wrap">
       <div class="prose">
         <Content />
-        <hr />
-        <nav class="neighbours" aria-label={s.sectionPosts}>
-          {earlier ? (
-            <a href={paths[lang].post(slugOf(earlier))}><span class="mono">← {s.earlier} · {formatDate(earlier.data.date, lang)}</span>{earlier.data.title}</a>
-          ) : <span></span>}
-          {later ? (
-            <a class="later" href={paths[lang].post(slugOf(later))}><span class="mono">{s.later} · {formatDate(later.data.date, lang)} →</span>{later.data.title}</a>
-          ) : <span></span>}
+        {/* Eine Navigation am Ende: Lage in der Chronik, Nachbarn, Weg zurück zur Liste. */}
+        <nav class="chronik" aria-label={s.timeline}>
+          <p class="mono head"><span>{s.timeline}</span><a href={`${paths[lang].home}#beitraege`}>{s.allPosts}</a></p>
+          <ol>
+            {old.map((p, i) => (
+              <li
+                class:list={{ here: p.id === post.id, same: !!project && p.data.project === post.data.project }}
+                style={`left:${(pos[i] * scale).toFixed(2)}%`}
+              >
+                <a href={paths[lang].post(slugOf(p))} aria-current={p.id === post.id ? "page" : undefined} aria-label={`${formatDate(p.data.date, lang)}: ${p.data.title}`}>
+                  <span class="tip" aria-hidden="true">{p.data.title}</span>
+                  <time class="tick" aria-hidden="true" datetime={p.data.date.toISOString()}>{shortDate(p.data.date, lang)}</time>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <div class="neighbours">
+            {earlier ? (
+              <a href={paths[lang].post(slugOf(earlier))}><span class="mono">← {s.earlier}</span>{earlier.data.title}</a>
+            ) : <span></span>}
+            {later ? (
+              <a class="later" href={paths[lang].post(slugOf(later))}><span class="mono">{s.later} →</span>{later.data.title}</a>
+            ) : <span></span>}
+          </div>
         </nav>
-        <p class="mono"><a href={`${paths[lang].home}#beitraege`}>{s.allPosts}</a></p>
       </div>
     </div>
   </article>

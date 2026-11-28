@@ -14,4 +14,4 @@ Since then the work is split across three roles. One session on the Mac owns the
 
 The Mac app for the status display was written the same day. The display is an AJAZZ AKP02 with 1920 by 462 pixels. It shows what I am working on, which agents are running and which PRs are open.
 
-![The status display on the desk: "Deep Focus" in red on the left, next to it two agents (telefon-ai running, rundfunk waiting) and "3 to review"](../de/ein-board-eine-regeldatei-display.jpg)
+![The status display on the desk: "Deep Focus" in red on the left, next to it two agents (telefon-ai running, rundfunk waiting) and "3 to review"](../de/ein-board-eine-regeldatei-display.jpg "The status display: status, two agents, three open reviews.")

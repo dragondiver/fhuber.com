@@ -14,4 +14,4 @@ Die Arbeit teilt sich seitdem auf drei Rollen. Eine Sitzung auf dem Mac besitzt 
 
 Am selben Tag entstand die Mac-App fürs Status-Display, ein AJAZZ AKP02 mit 1920 mal 462 Pixeln. Es zeigt, woran ich arbeite, welche Agenten laufen und welche PRs offen sind.
 
-![Das Status-Display auf dem Schreibtisch: links rot „Deep Focus“, daneben zwei Agenten (telefon-ai läuft, rundfunk wartet) und „3 zu reviewen“](./ein-board-eine-regeldatei-display.jpg)
+![Das Status-Display auf dem Schreibtisch: links rot „Deep Focus“, daneben zwei Agenten (telefon-ai läuft, rundfunk wartet) und „3 zu reviewen“](./ein-board-eine-regeldatei-display.jpg "Das Status-Display: Status, zwei Agenten, drei offene Reviews.")

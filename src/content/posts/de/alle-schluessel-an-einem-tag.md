@@ -6,7 +6,7 @@ date: 2026-10-22
 
 Am 22. Oktober kam eine Mail von Railway, wo meine Rezepte-App läuft.
 
-![Ausschnitt aus der Mail von Railway: Ein Unbefugter hat möglicherweise auf verschlüsselte Umgebungsvariablen zugegriffen und einen Teil entschlüsselt. Empfohlen wird, alle dort gespeicherten Schlüssel zu widerrufen und neu auszustellen.](./alle-schluessel-an-einem-tag-mail.png)
+![Ausschnitt aus der Mail von Railway: Ein Unbefugter hat möglicherweise auf verschlüsselte Umgebungsvariablen zugegriffen und einen Teil entschlüsselt. Empfohlen wird, alle dort gespeicherten Schlüssel zu widerrufen und neu auszustellen.](./alle-schluessel-an-einem-tag-mail.png "schmal: Aus der Mail von Railway, 22. Oktober 2026.")
 
 Im Railway-Projekt liefen zu dem Zeitpunkt drei Dienste: die Rezepte-App, die Web-Seite des Sprachkurses und Postgres. Ich bin davon ausgegangen, dass jede Variable dort gelesen worden sein kann, und habe alle getauscht.
 

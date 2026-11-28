@@ -9,7 +9,7 @@ Das Status-Display zeigt eine Zeile: „3 zu reviewen“. Welche drei das sind, 
 
 Das Fenster hat drei Spalten. Links stehen die Bereiche und die Repos, in der Mitte die Liste, rechts die Details zum gewählten Pull Request: Autor, Reviews, Stand der CI, Zahl der geänderten Dateien und ob er konfliktfrei ist. Die Bereiche heißen „Wartet auf dich“, „Code-Owner-Reviews“, „Deine PRs“ und „Schon freigegeben“. Darunter stehen die laufenden Agenten.
 
-![Das Dashboard am 28. November 2026: drei eigene Draft-PRs in kuechen-display, rechts die Details zum gewählten mit „3 von 3 grün“](./dashboard-fuer-pull-requests-fenster.png)
+![Das Dashboard am 28. November 2026: drei eigene Draft-PRs in kuechen-display, rechts die Details zum gewählten mit „3 von 3 grün“](./dashboard-fuer-pull-requests-fenster.png "Das Dashboard am 28. November 2026.")
 
 Die Zählung musste ein paar Mal nachgeschärft werden. Ein Review, um das mich jemand bittet, zählt anders als eines, das mir als Code-Owner zufällt. Drafts gelten nicht als offene eigene PRs, und eine rote CI an einem Draft ist kein Alarm.
 

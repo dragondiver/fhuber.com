@@ -17,6 +17,8 @@ export const t = {
     earlier: "Früher",
     later: "Später",
     draft: "Entwurf",
+    projectPage: "Projektseite",
+    timeline: "Chronik",
     readMore: "Weiterlesen",
     otherLang: "English",
     allPosts: "Alle Beiträge",
@@ -36,6 +38,8 @@ export const t = {
     earlier: "Earlier",
     later: "Later",
     draft: "Draft",
+    projectPage: "Project page",
+    timeline: "Timeline",
     readMore: "Read",
     otherLang: "Deutsch",
     allPosts: "All posts",
@@ -109,4 +113,11 @@ export function formatDate(d: Date, lang: Lang) {
     month: lang === "de" ? "2-digit" : "short",
     year: "numeric",
   });
+}
+
+// Kurzes Datum für die Chronik-Leiste: „18.04.“ bzw. „18 Apr“.
+export function shortDate(d: Date, lang: Lang) {
+  return lang === "de"
+    ? d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" })
+    : d.toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
 }

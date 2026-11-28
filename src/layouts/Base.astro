@@ -16,7 +16,8 @@ interface Props {
 const { lang, title, description, alt, current } = Astro.props;
 const s = t[lang];
 const other: Lang = lang === "de" ? "en" : "de";
-const fullTitle = title ? `${title} · ${s.name}` : s.name;
+// Weiche Trennstellen (U+00AD) gehören in die Überschrift, nicht in Reiter und Vorschau.
+const fullTitle = title ? `${title.replaceAll("\u00ad", "")} · ${s.name}` : s.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const altUrl = new URL(alt, Astro.site);
 const rss = lang === "de" ? "/rss.xml" : "/en/rss.xml";

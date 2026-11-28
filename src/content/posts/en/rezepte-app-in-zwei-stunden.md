@@ -13,6 +13,6 @@ In the history, almost every new feature is followed a few minutes later by a se
 
 On the second evening the app was supposed to run on Railway. After seven fixes to the Dockerfile (Node version, npm version, Prisma files missing in the container) I deleted it, and Railway has built with Nixpacks since. On the third evening the app was online and got a navigation bar for phones and a PWA manifest.
 
-![The mise-en-place recipe list on an iPad on 22 April 2026, with six recipes and the menu item Vorrat (pantry)](../de/rezepte-app-in-zwei-stunden-ipad.png)
+![The mise-en-place recipe list on an iPad on 22 April 2026, with six recipes and the menu item Vorrat (pantry)](../de/rezepte-app-in-zwei-stunden-ipad.png "22 April 2026, on the iPad. The pantry, Vorrat, is still in the menu.")
 
 This is the app on 22 April with its first six recipes. The pantry was removed after five days, and password login gave way to Google OAuth after eight. The calendar and the shopping list are still there.

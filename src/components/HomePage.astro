@@ -8,6 +8,17 @@ const { lang } = Astro.props;
 const s = t[lang];
 const other: Lang = lang === "de" ? "en" : "de";
 const posts = await postsFor(lang);
+// Wie viele Beiträge jedes Projekt hat. Nur Projekte mit Beiträgen lassen sich als Filter wählen.
+const count = (key: string) => posts.filter((p) => p.data.project === key).length;
+const filterable = projects.filter((p) => count(p.key) > 0);
+// Eine Regel je Projekt: gewählt blendet die anderen Beiträge aus, Zeigen lässt sie zurücktreten.
+const filterCss = filterable
+  .map(
+    (p) => `.legend:has(#f-${p.key}:checked) h2 .sel::after{content:"${projectOf(p.key)!.nr} ${p.name}"}
+.home:has(#f-${p.key}:checked) .post-row:not([data-p="${p.key}"]){display:none}
+@media (hover:hover){.home:has(#f-alle:checked):has(.legend li[data-p="${p.key}"] label:hover) .post-row:not([data-p="${p.key}"]){opacity:.28}}`,
+  )
+  .join("\n");
 ---
 <Base lang={lang} alt={paths[other].home} description={s.heroText}>
   <section class="hero wrap">
@@ -17,6 +28,44 @@ const posts = await postsFor(lang);
   </section>
 
   <div class="wrap home">
+    <aside class="legend" id="projekte" aria-labelledby="h-projects">
+      {/* Auf dem Handy klappt die Liste auf und zu, damit der erste Beitrag oben bleibt. */}
+      <input type="checkbox" id="legend-open" />
+      <h2 id="h-projects" class="section-label mono"><label for="legend-open">{s.sectionProjects}<span class="sel" aria-hidden="true"></span></label></h2>
+      <ol>
+        <li class="all">
+          <label>
+            <input type="radio" name="projekt" id="f-alle" checked />
+            <span class="mono">—</span>
+            <span class="what"><strong>{s.allPosts}</strong></span>
+            <span class="mono n">{posts.length}</span>
+          </label>
+        </li>
+        {projects.map((p, i) => {
+          const n = count(p.key);
+          const inner = (
+            <>
+              <span class="mono">P{i + 1}</span>
+              <span class="what"><strong>{p.name}</strong><span class="desc">{p[lang]}</span></span>
+            </>
+          );
+          return (
+            <li data-p={p.key}>
+              {n > 0 ? (
+                <label>
+                  <input type="radio" name="projekt" id={`f-${p.key}`} />
+                  {inner}
+                  <span class="mono n">{n}</span>
+                </label>
+              ) : (
+                <div class="plain">{inner}<span class="mono n">0</span></div>
+              )}
+              {p.url && <a class="out mono" href={p.url} title={s.projectPage} aria-label={`${p.name}: ${s.projectPage}`}>↗</a>}
+            </li>
+          );
+        })}
+      </ol>
+    </aside>
     <section class="posts" id="beitraege" aria-labelledby="h-posts">
       <h2 id="h-posts" class="section-label mono">{s.sectionPosts}</h2>
       {posts.length === 0 && <p>{s.noPosts}</p>}
@@ -26,7 +75,7 @@ const posts = await postsFor(lang);
           <article class="post-row" data-p={project?.key}>
             <div class="date mono">
               <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
-              {project && <span>{project.nr} {project.name}</span>}
+              {project && <label for={`f-${project.key}`}>{project.nr} {project.name}</label>}
               {post.data.draft && <span>{s.draft}</span>}
             </div>
             <div class="main">
@@ -38,23 +87,33 @@ const posts = await postsFor(lang);
       })}
     </section>
 
-    <aside class="legend" id="projekte" aria-labelledby="h-projects">
-      <h2 id="h-projects" class="section-label mono">{s.sectionProjects}</h2>
-      <ol>
-        {projects.map((p, i) => {
-          const inner = (
-            <>
-              <span class="mono">P{i + 1}</span>
-              <span class="what"><strong>{p.name}{p.url && <span class="out" aria-hidden="true">&nbsp;↗</span>}</strong><span class="desc">{p[lang]}</span></span>
-            </>
-          );
-          return (
-            <li data-p={p.key}>
-              {p.url ? <a href={p.url}>{inner}</a> : <div>{inner}</div>}
-            </li>
-          );
-        })}
-      </ol>
-    </aside>
+    <style set:html={filterCss}></style>
+    <script is:inline>
+      // Der gewählte Filter steht in der Adresse (/#p-<projekt>), damit er sich verlinken lässt und ein
+      // Neuladen ihn behält. Ohne Skript filtert die Seite trotzdem, nur ohne Adresse.
+      (() => {
+        const apply = () => {
+          const m = location.hash.match(/^#p-([a-z-]+)$/);
+          const radio = m && document.getElementById("f-" + m[1]);
+          if (radio) radio.checked = true;
+          // Jede andere Adresse (auch #beitraege, #projekte) heißt: kein Filter. So stimmen beide immer überein.
+          else document.getElementById("f-alle").checked = true;
+          return !!radio;
+        };
+        if (apply()) document.getElementById("projekte").scrollIntoView();
+        addEventListener("hashchange", apply);
+        document.querySelectorAll('.legend input[type="radio"]').forEach((radio) =>
+          radio.addEventListener("change", () => {
+            const key = radio.id.slice(2);
+            history.replaceState(null, "", key === "alle" ? location.pathname : "#p-" + key);
+            // Auf dem Handy klappt die Liste zu, damit das Ergebnis im Blick liegt.
+            if (matchMedia("(max-width: 760px)").matches) {
+              document.getElementById("legend-open").checked = false;
+              document.getElementById("projekte").scrollIntoView();
+            }
+          }),
+        );
+      })();
+    </script>
   </div>
 </Base>

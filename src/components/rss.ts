@@ -10,7 +10,7 @@ export async function feed(lang: Lang, context: APIContext) {
     description: t[lang].rssDescription,
     site: context.site!,
     items: posts.map((p) => ({
-      title: p.data.title,
+      title: p.data.title.replaceAll("\u00ad", ""),
       description: p.data.description,
       pubDate: p.data.date,
       link: paths[lang].post(slugOf(p)),

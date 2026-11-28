@@ -13,6 +13,6 @@ Im Verlauf folgt auf fast jede neue Funktion wenige Minuten später ein zweiter 
 
 Am zweiten Abend sollte die App auf Railway laufen. Nach sieben Korrekturen am Dockerfile (Node-Version, npm-Version, fehlende Prisma-Dateien im Container) habe ich es gelöscht, seitdem baut Railway mit Nixpacks. Am dritten Abend war die App online und bekam eine Navigation fürs Handy und ein PWA-Manifest.
 
-![Die Rezeptliste von mise-en-place am 22. April 2026 auf dem iPad, mit sechs Rezepten und dem Menüpunkt Vorrat](./rezepte-app-in-zwei-stunden-ipad.png)
+![Die Rezeptliste von mise-en-place am 22. April 2026 auf dem iPad, mit sechs Rezepten und dem Menüpunkt Vorrat](./rezepte-app-in-zwei-stunden-ipad.png "22. April 2026, auf dem iPad. In der Leiste steht noch der Vorrat.")
 
 So sah die App am 22. April aus, mit den ersten sechs Rezepten. Der Vorrat flog nach fünf Tagen wieder raus, die Anmeldung mit Passwort wich nach acht Tagen Google OAuth. Kalender und Einkaufsliste gibt es bis heute.
