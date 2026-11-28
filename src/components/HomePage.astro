@@ -69,12 +69,17 @@ const filterCss = filterable
       </ol>
     </aside>
     <section class="posts" id="beitraege" aria-labelledby="h-posts">
-      {/* Neben der Überschrift steht der Link zum Repo des gewählten Projekts, wenn es öffentlich ist. */}
+      {/* Neben der Überschrift stehen die Links des gewählten Projekts: Projektseite, wenn es eine eigene gibt, und das Repo, wenn es öffentlich ist. */}
       <div class="posts-head">
         <h2 id="h-posts" class="section-label mono">{s.sectionPosts}</h2>
-        {filterable.filter((p) => p.repo).map((p) => (
-          <a class="mono" data-p={p.key} href={p.repo}>{s.repoLink} ↗</a>
-        ))}
+        <span class="links">
+          {filterable.filter((p) => p.url && p.url !== p.repo).map((p) => (
+            <a class="mono" data-p={p.key} href={p.url}>{s.projectPage} ↗</a>
+          ))}
+          {filterable.filter((p) => p.repo).map((p) => (
+            <a class="mono" data-p={p.key} href={p.repo}>{s.repoLink} ↗</a>
+          ))}
+        </span>
       </div>
       {posts.length === 0 && <p>{s.noPosts}</p>}
       {posts.map((post) => {

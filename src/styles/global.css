@@ -62,6 +62,7 @@ a:hover { color: var(--accent-text); }
 
 .section-label { margin: 0 0 20px; }
 .posts-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.posts-head .links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: flex-end; }
 .posts-head a { display: none; text-decoration: none; }
 .posts-head a:hover { color: var(--accent-text); }
 

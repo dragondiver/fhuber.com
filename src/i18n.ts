@@ -102,7 +102,7 @@ export const projects = [
   {
     key: "kuechen-display",
     name: "Küchen-Display",
-    url: "https://dragondiver.github.io/kuechen-display/",
+    url: "https://dragondiver.github.io/kuechen-display/projekt/",
     repo: "https://github.com/dragondiver/kuechen-display",
     de: "Ein Display für die Küche mit Sprachsteuerung.",
     en: "A voice-controlled display for the kitchen.",
