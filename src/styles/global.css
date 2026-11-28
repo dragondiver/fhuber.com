@@ -271,4 +271,4 @@ a:hover { color: var(--accent-text); }
 .prose td { border-top: 1px solid var(--line); padding: 10px 16px 10px 0; vertical-align: top; }
 .prose th:last-child, .prose td:last-child { padding-right: 0; }
 .prose td code { white-space: nowrap; }
-@media (max-width: 560px) { .prose table { display: block; overflow-x: auto; } .prose td { min-width: 96px; } .prose td:nth-child(2) { min-width: 170px; } }
+@media (max-width: 560px) { .prose table { display: block; overflow-x: auto; } .prose td { min-width: 96px; } .prose td:nth-child(2) { min-width: 120px; } }
