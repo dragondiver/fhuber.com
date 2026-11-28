@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import { goatcounter } from "../../i18n";
+---
+<Base lang="en" title="Privacy" alt="/datenschutz/">
+  <header class="article-head wrap">
+    <div class="label mono"></div>
+    <div class="body"><h1>Privacy</h1></div>
+  </header>
+  <div class="wrap"><div class="prose">
+    <p>This site sets no cookies. It serves its own fonts, so Google and ad networks don't see your visit.</p>
+    <h2>Page views</h2>
+    <p>I count how often a post is read with <a href="https://www.goatcounter.com">GoatCounter</a>. Your browser loads a small script from <code>gc.zgo.at</code> and tells <code>{goatcounter}.goatcounter.com</code> which page was opened.</p>
+    <p>What gets stored are hourly totals: path, referrer (the page you came from), browser, operating system, screen width, language and country. GoatCounter does not store IP addresses or the full user agent. So that a visitor isn't counted again on every click, GoatCounter keeps a mapping from IP address and browser to a random number in memory for eight hours. After that the mapping is gone.</p>
+    <p>GoatCounter is run by Martin Tournoij in Ireland. The data sits on Hetzner servers in Germany and Finland. Details are in <a href="https://www.goatcounter.com/help/privacy">GoatCounter's privacy policy</a>.</p>
+    <h2>Hosting</h2>
+    <p>The site is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security reasons, see the <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub documentation</a>.</p>
+  </div></div>
+</Base>
