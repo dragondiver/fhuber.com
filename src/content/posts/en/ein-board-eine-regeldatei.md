@@ -12,8 +12,6 @@ On 27 September the shared rules file was added. It lives in one place, and a sc
 
 Since then the work is split across three roles. One session on the Mac owns the board and merges. An implementer agent gets exactly one decided task, works in a worktree of its own and opens a draft PR. A verifier reads the PR against the code and may not change anything.
 
-The Mac app for the status display was written the same day. The display is an AJAZZ AKP02 with 1920 by 462 pixels. It shows what I am working on, which agents are running and which PRs are open. The app has the same data as a dashboard.
+The Mac app for the status display was written the same day. The display is an AJAZZ AKP02 with 1920 by 462 pixels. It shows what I am working on, which agents are running and which PRs are open.
 
 ![The status display on the desk: "Deep Focus" in red on the left, next to it two agents (telefon-ai running, rundfunk waiting) and "3 to review"](../de/ein-board-eine-regeldatei-display.jpg)
-
-![The Mac app's dashboard on 28 November 2026: three draft PRs of my own in kuechen-display, with CI status and changes of the selected PR](../de/ein-board-eine-regeldatei-dashboard.png)

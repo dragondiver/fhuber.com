@@ -12,8 +12,6 @@ Am 27. September kam die gemeinsame Regeldatei dazu. Sie liegt an einer Stelle, 
 
 Die Arbeit teilt sich seitdem auf drei Rollen. Eine Sitzung auf dem Mac besitzt das Board und mergt. Ein Implementer-Agent bekommt genau eine entschiedene Aufgabe, arbeitet in einem eigenen Worktree und öffnet einen Draft-PR. Ein Verifier liest den PR gegen den Code und darf nichts ändern.
 
-Am selben Tag entstand die Mac-App fürs Status-Display, ein AJAZZ AKP02 mit 1920 mal 462 Pixeln. Es zeigt, woran ich arbeite, welche Agenten laufen und welche PRs offen sind. Dieselben Daten gibt es in der App als Dashboard.
+Am selben Tag entstand die Mac-App fürs Status-Display, ein AJAZZ AKP02 mit 1920 mal 462 Pixeln. Es zeigt, woran ich arbeite, welche Agenten laufen und welche PRs offen sind.
 
 ![Das Status-Display auf dem Schreibtisch: links rot „Deep Focus“, daneben zwei Agenten (telefon-ai läuft, rundfunk wartet) und „3 zu reviewen“](./ein-board-eine-regeldatei-display.jpg)
-
-![Das Dashboard der Mac-App am 28. November 2026: drei eigene Draft-PRs in kuechen-display, daneben CI-Stand und Änderungen des gewählten PR](./ein-board-eine-regeldatei-dashboard.png)
