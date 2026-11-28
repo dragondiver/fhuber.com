@@ -198,10 +198,10 @@ a:hover { color: var(--accent-text); }
 .chronik .tick { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); writing-mode: vertical-rl; font-family: var(--mono); font-size: 13px; line-height: 1; color: var(--muted); }
 .chronik .here .tick { color: var(--accent-text); }
 .chronik li a:hover .tick { color: var(--ink); }
-.chronik .tip { position: absolute; left: 50%; bottom: calc(100% - 4px); transform: translateX(-50%); white-space: nowrap; font-family: var(--mono); font-size: 13px; color: var(--ink); background: var(--paper); padding: 2px 6px; border: 1px solid var(--line); opacity: 0; pointer-events: none; z-index: 1; }
-.chronik li:nth-child(-n+3) .tip { left: -11px; transform: none; }
-.chronik li:nth-last-child(-n+3) .tip { left: auto; right: -11px; transform: none; }
-.chronik li a:hover .tip, .chronik li a:focus-visible .tip { opacity: 1; }
+.chronik .tip { position: absolute; left: 50%; bottom: calc(100% - 4px); transform: translateX(-50%); white-space: nowrap; font-family: var(--mono); font-size: 13px; color: var(--ink); background: var(--paper); padding: 2px 6px; border: 1px solid var(--line); display: none; max-width: 300px; overflow: hidden; text-overflow: ellipsis; pointer-events: none; z-index: 1; }
+.chronik li:nth-child(-n+6) .tip { left: -11px; transform: none; }
+.chronik li:nth-last-child(-n+6) .tip { left: auto; right: -11px; transform: none; }
+.chronik li a:hover .tip, .chronik li a:focus-visible .tip { display: block; }
 @media (prefers-reduced-motion: reduce) { .chronik li a::before { transition: none; } }
 @media (max-width: 760px) { .chronik .tip { display: none; } }
 .neighbours { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; border-top: 1px solid var(--line); margin-top: 4px; }
