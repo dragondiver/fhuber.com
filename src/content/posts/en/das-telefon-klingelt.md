@@ -2,6 +2,7 @@
 title: "The phone rings"
 description: "The bell in the FeTAp 611 needs 25 hertz alternating voltage. Since 29 July it gets that from the Raspberry Pi."
 date: 2026-07-29
+project: ki-telefon
 ---
 
 The phone had been able to talk since June, but not to ring. The bell in the FeTAp 611 is polarised: there is a permanent magnet in the coil, and the clapper only moves when the voltage changes direction. Direct current gives a single click.

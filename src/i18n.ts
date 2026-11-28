@@ -14,7 +14,9 @@ export const t = {
     sectionPosts: "Beiträge",
     sectionProjects: "Projekte",
     noPosts: "Noch keine Beiträge.",
-    minutes: "Min.",
+    earlier: "Früher",
+    later: "Später",
+    draft: "Entwurf",
     readMore: "Weiterlesen",
     otherLang: "English",
     allPosts: "Alle Beiträge",
@@ -31,7 +33,9 @@ export const t = {
     sectionPosts: "Posts",
     sectionProjects: "Projects",
     noPosts: "No posts yet.",
-    minutes: "min",
+    earlier: "Earlier",
+    later: "Later",
+    draft: "Draft",
     readMore: "Read",
     otherLang: "Deutsch",
     allPosts: "All posts",
@@ -41,28 +45,58 @@ export const t = {
   },
 } as const;
 
-// Projekte auf der Startseite. Links zeigen auf die öffentlichen Repos/Seiten.
-// TEXT: Beschreibungen
+// Projekte auf der Startseite, in der Reihenfolge, in der sie begonnen haben.
+// `key` steht im Kopf eines Beitrags als `project:` und verbindet beide.
+// Links zeigen auf die öffentlichen Repos/Seiten.
 export const projects = [
   {
+    key: "mise-en-place",
+    name: "Mise en Place",
+    url: null,
+    de: "Rezepte und Einkaufsliste für die Familie.",
+    en: "Recipes and shopping list for the family.",
+  },
+  {
+    key: "ki-telefon",
     name: "KI-Telefon",
     url: "https://dragondiver.github.io/ki-telefon/projekt/",
     de: "Ein altes Telefon, mit dem man mit einer KI spricht.",
     en: "An old telephone you can talk to an AI with.",
   },
   {
+    key: "heim-agent",
+    name: "Heim-Agent",
+    url: null,
+    de: "Warteschlange und MCP-Server, über die Claude im Haus etwas erledigt.",
+    en: "Queue and MCP server that let Claude get things done at home.",
+  },
+  {
+    key: "elektra",
+    name: "Elektra",
+    url: "https://github.com/dragondiver/elektra",
+    de: "Ein Sprachgerät mit rundem Display fürs Wohnzimmer.",
+    en: "A voice device with a round display for the living room.",
+  },
+  {
+    key: "status-display",
+    name: "Status-Display",
+    url: "https://github.com/dragondiver/status-display",
+    de: "Arbeitsstatus, Agenten und Pull Requests auf dem Schreibtisch.",
+    en: "Work status, agents and pull requests on the desk.",
+  },
+  {
+    key: "kuechen-display",
     name: "Küchen-Display",
     url: "https://dragondiver.github.io/kuechen-display/",
     de: "Ein Display für die Küche mit Sprachsteuerung.",
     en: "A voice-controlled display for the kitchen.",
   },
-  {
-    name: "Mise en Place",
-    url: null,
-    de: "Rezepte und Einkaufsliste für die Familie.",
-    en: "Recipes and shopping list for the family.",
-  },
 ] as const;
+
+export function projectOf(key: string | undefined) {
+  const i = projects.findIndex((p) => p.key === key);
+  return i < 0 ? null : { ...projects[i], nr: `P${i + 1}` };
+}
 
 export const paths = {
   de: { home: "/", post: (slug: string) => `/blog/${slug}/`, about: "/ueber/" },
@@ -75,9 +109,4 @@ export function formatDate(d: Date, lang: Lang) {
     month: lang === "de" ? "2-digit" : "short",
     year: "numeric",
   });
-}
-
-export function readingMinutes(body: string | undefined) {
-  const words = (body ?? "").split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 200));
 }

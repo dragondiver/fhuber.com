@@ -2,6 +2,7 @@
 title: "Das Modell benennt, der Code rechnet"
 description: "Die Einkaufsliste von mise-en-place hat sich verrechnet, solange ein Sprachmodell die Mengen addierte. Seit dem 11. Mai rechnet eine Funktion."
 date: 2026-05-11
+project: mise-en-place
 ---
 
 Die Einkaufsliste von mise-en-place entsteht aus dem Wochenplan. Die App nimmt die Zutaten aller geplanten Mahlzeiten, rechnet sie auf die Portionen um und fasst sie zusammen. Das Zusammenfassen machte in der ersten Fassung das Modell allein: Zutaten hinein, fertige Liste heraus.

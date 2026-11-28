@@ -2,6 +2,7 @@
 title: "Importing recipes, and tests Claude runs itself"
 description: "Import from websites and PDFs, plus Playwright tests with a login route of their own."
 date: 2026-05-03
+project: mise-en-place
 ---
 
 Until early May every recipe in mise-en-place had to be typed in or photographed. On 3 May import from websites was added. The app fetches the page and reads the recipe from the JSON-LD block (schema.org/Recipe) that most recipe sites embed for search engines. Only when that block is missing does Claude get the page text and pull out ingredients and steps. PDFs take the same route through unpdf.

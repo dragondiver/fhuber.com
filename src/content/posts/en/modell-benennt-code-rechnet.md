@@ -2,6 +2,7 @@
 title: "The model names, the code does the maths"
 description: "The mise-en-place shopping list got its sums wrong as long as a language model added up the quantities. Since 11 May a function does it."
 date: 2026-05-11
+project: mise-en-place
 ---
 
 The shopping list in mise-en-place comes from the weekly plan. The app takes the ingredients of all planned meals, scales them to the servings and merges them. In the first version the model did the merging alone: ingredients in, finished list out.

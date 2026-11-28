@@ -2,6 +2,7 @@
 title: "Claude is the brain, the Pi provides the hands"
 description: "The home agent was first meant to be an agent of its own on a Raspberry Pi. It ended up as an MCP server and a queue."
 date: 2026-08-12
+project: heim-agent
 ---
 
 Since June the phone had been able to take on tasks and write them into a table. Nobody worked through them. The home agent was meant to change that, and the first idea was a separate agent on a Raspberry Pi 4.

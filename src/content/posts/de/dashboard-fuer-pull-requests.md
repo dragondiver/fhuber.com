@@ -2,6 +2,7 @@
 title: "Ein Dashboard für Pull Requests"
 description: "Die App fürs Status-Display bekam am 28. September ein Fenster, das sortiert, welche Pull Requests auf mich warten."
 date: 2026-09-28
+project: status-display
 ---
 
 Das Status-Display zeigt eine Zeile: „3 zu reviewen“. Welche drei das sind, stand dort nicht. Einen Tag nach der ersten Fassung bekam die Mac-App deshalb ein Dashboard.

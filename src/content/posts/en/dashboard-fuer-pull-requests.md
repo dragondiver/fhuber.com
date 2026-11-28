@@ -2,6 +2,7 @@
 title: "A dashboard for pull requests"
 description: "On 28 September the app behind the status display got a window that sorts which pull requests are waiting for me."
 date: 2026-09-28
+project: status-display
 ---
 
 The status display shows one line: "3 to review". It did not say which three. So one day after its first version the Mac app got a dashboard.

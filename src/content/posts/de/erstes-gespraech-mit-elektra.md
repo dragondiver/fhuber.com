@@ -2,6 +2,7 @@
 title: "Erstes Gespräch mit Elektra"
 description: "Ein ESP32-S3 mit rundem Display wird zum Sprachgerät fürs Wohnzimmer. Am 5. September hat es zum ersten Mal geantwortet."
 date: 2026-09-05
+project: elektra
 ---
 
 Das dritte Gerät ist ein kleiner Zylinder mit rundem Bildschirm, ein Waveshare ESP32-S3 mit Mikrofon und Lautsprecher. Es soll im Wohnzimmer stehen und das können, was das Telefon kann, ohne dass man einen Hörer abhebt.

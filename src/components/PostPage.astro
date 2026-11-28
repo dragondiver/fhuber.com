@@ -1,8 +1,8 @@
 ---
 import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
-import { t, paths, formatDate, readingMinutes, type Lang } from "../i18n";
-import { slugOf, type Post } from "../posts";
+import { t, paths, projectOf, formatDate, type Lang } from "../i18n";
+import { postsFor, slugOf, type Post } from "../posts";
 
 interface Props { lang: Lang; post: Post }
 const { lang, post } = Astro.props;
@@ -10,11 +10,17 @@ const s = t[lang];
 const other: Lang = lang === "de" ? "en" : "de";
 const slug = slugOf(post);
 const { Content } = await render(post);
+const project = projectOf(post.data.project);
+// Nachbarn in der Chronik: postsFor liefert die neuesten zuerst.
+const all = await postsFor(lang);
+const at = all.findIndex((p) => p.id === post.id);
+const later = at > 0 ? all[at - 1] : null;
+const earlier = at >= 0 && at < all.length - 1 ? all[at + 1] : null;
 ---
 <Base lang={lang} title={post.data.title} description={post.data.description} alt={paths[other].post(slug)} current="posts">
   <article>
     <header class="article-head wrap">
-      <div class="label mono"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time><br />{readingMinutes(post.body)} {s.minutes}</div>
+      <div class="label mono"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>{project && <><br />{project.nr} {project.name}</>}</div>
       <div class="body">
         <h1>{post.data.title}</h1>
         <p>{post.data.description}</p>
@@ -24,7 +30,15 @@ const { Content } = await render(post);
       <div class="prose">
         <Content />
         <hr />
-        <p class="mono"><a href={`${paths[lang].home}#beitraege`}>← {s.allPosts}</a></p>
+        <nav class="neighbours" aria-label={s.sectionPosts}>
+          {earlier ? (
+            <a href={paths[lang].post(slugOf(earlier))}><span class="mono">← {s.earlier} · {formatDate(earlier.data.date, lang)}</span>{earlier.data.title}</a>
+          ) : <span></span>}
+          {later ? (
+            <a class="later" href={paths[lang].post(slugOf(later))}><span class="mono">{s.later} · {formatDate(later.data.date, lang)} →</span>{later.data.title}</a>
+          ) : <span></span>}
+        </nav>
+        <p class="mono"><a href={`${paths[lang].home}#beitraege`}>{s.allPosts}</a></p>
       </div>
     </div>
   </article>

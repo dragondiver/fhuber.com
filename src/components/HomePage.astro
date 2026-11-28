@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { t, paths, projects, formatDate, readingMinutes, type Lang } from "../i18n";
+import { t, paths, projects, projectOf, formatDate, type Lang } from "../i18n";
 import { postsFor, slugOf } from "../posts";
 
 interface Props { lang: Lang }
@@ -18,35 +18,45 @@ const posts = await postsFor(lang);
     </div>
   </section>
 
-  <section class="wrap block" id="beitraege" aria-labelledby="h-posts">
-    <h2 id="h-posts" class="section-label mono">01 — {s.sectionPosts}</h2>
-    {posts.length === 0 && <p>{s.noPosts}</p>}
-    <div>
-      {posts.map((post) => (
-        <article class="post-row">
-          <div class="date"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time></div>
-          <div class="main">
-            <h2><a href={paths[lang].post(slugOf(post))}>{post.data.title}</a></h2>
-            <p>{post.data.description}</p>
-          </div>
-          <div class="meta mono">{readingMinutes(post.body)} {s.minutes}{post.data.draft && " · Entwurf"}</div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="wrap block" id="projekte" aria-labelledby="h-projects">
-    <h2 id="h-projects" class="section-label mono">02 — {s.sectionProjects}</h2>
-    <div class="projects">
-      {projects.map((p, i) => {
-        const inner = (
-          <>
-            <span class="mono">P{i + 1}</span>
-            <div><strong>{p.name}</strong><span>{p[lang]}</span></div>
-          </>
+  <div class="wrap home">
+    <section class="posts" id="beitraege" aria-labelledby="h-posts">
+      <h2 id="h-posts" class="section-label mono">01 — {s.sectionPosts}</h2>
+      {posts.length === 0 && <p>{s.noPosts}</p>}
+      {posts.map((post) => {
+        const project = projectOf(post.data.project);
+        return (
+          <article class="post-row" data-p={project?.key}>
+            <div class="date mono">
+              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
+              {project && <span>{project.nr} {project.name}</span>}
+              {post.data.draft && <span>{s.draft}</span>}
+            </div>
+            <div class="main">
+              <h3><a href={paths[lang].post(slugOf(post))}>{post.data.title}</a></h3>
+              <p>{post.data.description}</p>
+            </div>
+          </article>
         );
-        return p.url ? <a class="project" href={p.url}>{inner}</a> : <div class="project">{inner}</div>;
       })}
-    </div>
-  </section>
+    </section>
+
+    <aside class="legend" id="projekte" aria-labelledby="h-projects">
+      <h2 id="h-projects" class="section-label mono">02 — {s.sectionProjects}</h2>
+      <ol>
+        {projects.map((p, i) => {
+          const inner = (
+            <>
+              <span class="mono">P{i + 1}</span>
+              <span class="what"><strong>{p.name}{p.url && <span class="out" aria-hidden="true">&nbsp;↗</span>}</strong><span class="desc">{p[lang]}</span></span>
+            </>
+          );
+          return (
+            <li data-p={p.key}>
+              {p.url ? <a href={p.url}>{inner}</a> : <div>{inner}</div>}
+            </li>
+          );
+        })}
+      </ol>
+    </aside>
+  </div>
 </Base>

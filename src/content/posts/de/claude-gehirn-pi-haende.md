@@ -2,6 +2,7 @@
 title: "Claude ist das Gehirn, der Pi liefert die Hände"
 description: "Der Heim-Agent sollte erst ein eigener Agent auf einem Raspberry Pi werden. Am Ende ist er ein MCP-Server und eine Warteschlange."
 date: 2026-08-12
+project: heim-agent
 ---
 
 Das Telefon konnte seit Juni Aufgaben annehmen und in eine Tabelle schreiben. Abgearbeitet hat sie niemand. Der Heim-Agent sollte das ändern, und der erste Gedanke war ein eigener Agent auf einem Raspberry Pi 4.

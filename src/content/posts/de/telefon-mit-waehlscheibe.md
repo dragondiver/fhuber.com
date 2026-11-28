@@ -2,6 +2,7 @@
 title: "Ein Wählscheibentelefon für die KI"
 description: "Ein FeTAp 611 von Kleinanzeigen, die OpenAI Realtime API und am ersten Abend ein Werkzeug für die Einkaufsliste."
 date: 2026-06-02
+project: ki-telefon
 ---
 
 Am 2. Juni begann das zweite Projekt, ein altes Wählscheibentelefon (FeTAp 611), an dem man mit einer KI spricht. Die Vorlage ist das KI-Telefon aus dem Make-Magazin 2/26: Hörer abheben, Freizeichen, eine Ziffer wählen, und es meldet sich eine von neun Rollen. Das Telefon habe ich bei Kleinanzeigen gefunden und gekauft.

@@ -2,6 +2,7 @@
 title: "Das Telefon klingelt"
 description: "Der Wecker im FeTAp 611 braucht 25 Hertz Wechselspannung. Seit dem 29. Juli bekommt er sie vom Raspberry Pi."
 date: 2026-07-29
+project: ki-telefon
 ---
 
 Sprechen konnte das Telefon seit Juni, klingeln nicht. Der Wecker im FeTAp 611 ist polarisiert: In der Spule sitzt ein Permanentmagnet, der Klöppel bewegt sich nur, wenn die Spannung die Richtung wechselt. Gleichstrom gibt ein einzelnes Klicken.

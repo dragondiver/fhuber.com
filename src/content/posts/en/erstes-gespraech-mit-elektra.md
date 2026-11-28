@@ -2,6 +2,7 @@
 title: "First conversation with Elektra"
 description: "An ESP32-S3 with a round display becomes a voice device for the living room. On 5 September it answered for the first time."
 date: 2026-09-05
+project: elektra
 ---
 
 The third device is a small cylinder with a round screen, a Waveshare ESP32-S3 with microphone and speaker. It is meant to stand in the living room and do what the phone does, without anyone lifting a receiver.

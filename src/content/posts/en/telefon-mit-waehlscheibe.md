@@ -2,6 +2,7 @@
 title: "A rotary phone for the AI"
 description: "A FeTAp 611 from the classifieds, the OpenAI Realtime API and, on the first evening, a tool for the shopping list."
 date: 2026-06-02
+project: ki-telefon
 ---
 
 On 2 June the second project began, an old rotary phone (a FeTAp 611, the standard West German desk phone) on which you talk to an AI. It is based on the KI-Telefon project from Make magazine 2/26: lift the receiver, hear the dial tone, dial a digit, and one of nine characters answers. I found the phone on Kleinanzeigen, a classifieds site, and bought it.

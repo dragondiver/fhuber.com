@@ -11,6 +11,8 @@ const posts = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     draft: z.boolean().default(false),
+    // Schlüssel eines Projekts aus src/i18n.ts; verbindet Beitrag und Projektliste.
+    project: z.string().optional(),
   }),
 });
 

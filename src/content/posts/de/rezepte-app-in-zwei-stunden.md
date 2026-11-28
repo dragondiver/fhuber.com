@@ -2,6 +2,7 @@
 title: "Eine Rezepte-App in zwei Stunden"
 description: "Mein erster Versuch mit Vibe Coding: Claude Code baut eine Rezeptverwaltung, drei Abende später läuft sie im Netz."
 date: 2026-04-18
+project: mise-en-place
 ---
 
 Am Abend des 18. April habe ich ein leeres Next.js-Projekt angelegt und Claude Code eine Rezepte-App bauen lassen. Zwei Stunden und 28 Commits später gab es Rezepte mit Suche und Tags, einen Wochenkalender für die Mahlzeiten, eine Einkaufsliste, die sich aus dem Kalender errechnet, Rezepte aus einem Foto oder von der KI erzeugt und einen Bild-Upload nach Cloudflare R2. Darunter liegen Prisma mit Postgres, NextAuth und next-intl für Deutsch und Englisch.
