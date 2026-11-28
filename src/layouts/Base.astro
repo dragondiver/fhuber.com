@@ -11,7 +11,7 @@ interface Props {
   description?: string;
   /** Adresse derselben Seite in der anderen Sprache */
   alt: string;
-  current?: "posts" | "about";
+  current?: "posts" | "about" | "work";
 }
 const { lang, title, description, alt, current } = Astro.props;
 const s = t[lang];
@@ -45,6 +45,7 @@ const rss = lang === "de" ? "/rss.xml" : "/en/rss.xml";
         <nav class="site-nav mono" aria-label={lang === "de" ? "Hauptmenü" : "Main"}>
           <a href={`${paths[lang].home}#beitraege`} aria-current={current === "posts" ? "page" : undefined}>{s.nav.posts}</a>
           <a href={`${paths[lang].home}#projekte`}>{s.nav.projects}</a>
+          <a href={paths[lang].work} aria-current={current === "work" ? "page" : undefined}>{s.nav.work}</a>
           <a href={paths[lang].about} aria-current={current === "about" ? "page" : undefined}>{s.nav.about}</a>
           <a href={alt} hreflang={other} lang={other}>{s.otherLang}</a>
         </nav>

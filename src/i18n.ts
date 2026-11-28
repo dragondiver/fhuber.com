@@ -7,7 +7,7 @@ export const t = {
   de: {
     htmlLang: "de",
     name: "Florian Huber",
-    nav: { posts: "Beiträge", projects: "Projekte", about: "Über mich" },
+    nav: { posts: "Beiträge", projects: "Projekte", work: "Arbeitsweise", about: "Über mich" },
     // TEXT: Platzhalter vom 28.11.2026, Florian schreibt die Zeile noch selbst.
     heroTitle: "Meine Projekte und wie ich arbeite",
     heroText: "Hier schreibe ich über meine Projekte und darüber, wie ich arbeite.",
@@ -29,7 +29,7 @@ export const t = {
   en: {
     htmlLang: "en",
     name: "Florian Huber",
-    nav: { posts: "Posts", projects: "Projects", about: "About" },
+    nav: { posts: "Posts", projects: "Projects", work: "How I work", about: "About" },
     heroTitle: "My projects and how I work",
     heroText: "I write about my projects and about how I work.",
     sectionPosts: "Posts",
@@ -103,8 +103,8 @@ export function projectOf(key: string | undefined) {
 }
 
 export const paths = {
-  de: { home: "/", post: (slug: string) => `/blog/${slug}/`, about: "/ueber/" },
-  en: { home: "/en/", post: (slug: string) => `/en/blog/${slug}/`, about: "/en/about/" },
+  de: { home: "/", post: (slug: string) => `/blog/${slug}/`, about: "/ueber/", work: "/arbeitsweise/" },
+  en: { home: "/en/", post: (slug: string) => `/en/blog/${slug}/`, about: "/en/about/", work: "/en/how-i-work/" },
 };
 
 export function formatDate(d: Date, lang: Lang) {

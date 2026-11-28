@@ -1,0 +1,317 @@
+---
+// Seite „Arbeitsweise“ in beiden Sprachen. Zahlen sind der Stand vom 28.11.2026 und stehen hier fest,
+// die Seite fragt GitHub nicht ab. Das Hauptbeispiel ist kuechen-display#15, das kurze #107 (öffentliches Repo).
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import entwurfC from "../assets/arbeitsweise/entwurf-c.jpg";
+import frage from "../assets/arbeitsweise/frage.png";
+import naechste from "../assets/arbeitsweise/naechste-session.png";
+import { paths, type Lang } from "../i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const de = lang === "de";
+const post = paths[lang].post;
+const issue = "https://github.com/dragondiver/kuechen-display/issues/15";
+const issue107 = "https://github.com/dragondiver/kuechen-display/issues/107";
+
+const board = [
+  { n: "Inbox", c: 8, d: de ? "alles Neue" : "everything new" },
+  { n: "Ideas", c: 24, d: de ? "vielleicht später" : "maybe later" },
+  { n: "Watching", c: 21, d: de ? "wartet auf Erkenntnis" : "waiting for information" },
+  { n: "Backlog", c: 31, d: de ? "eine Entscheidung fehlt" : "a decision is missing" },
+  { n: "Ready", c: 2, d: de ? "klar genug zum Anfangen" : "clear enough to start", on: true },
+  { n: "In Progress", c: 8, d: de ? "daran wird gearbeitet" : "being worked on" },
+  { n: "Review", c: 1, d: de ? "wartet auf Prüfung" : "waits for review" },
+  { n: "Done", c: 115, d: de ? "setzt GitHub selbst" : "set by GitHub itself" },
+];
+
+const autonomy = de
+  ? [
+      { n: "Autonomous", d: "In einer Sitzung abschließbar, das Ergebnis lässt sich prüfen, keine Entscheidung offen.", w: "Agent allein" },
+      { n: "Supervised", d: "Es gibt eine Weggabelung oder eine Wirkung nach außen, etwa ein Deploy oder ein Dienst-Neustart.", w: "mit mir im Gespräch" },
+      { n: "Human-only", d: "Handgriffe am Gerät, Anmeldungen in meinen Konten, Abwägungen.", w: "ich" },
+    ]
+  : [
+      { n: "Autonomous", d: "Can be finished in one session, the result can be checked, no decision is open.", w: "agent alone" },
+      { n: "Supervised", d: "There is a fork in the road or an effect on the outside, such as a deploy or a service restart.", w: "with me in the conversation" },
+      { n: "Human-only", d: "Hands on the device, sign-ins to my accounts, judgement calls.", w: "me" },
+    ];
+
+const steps = de
+  ? [
+      { t: "09.10.", k: "Idee", d: "Aus einem Gespräch über das Gehäuse entsteht ein Issue: Der Ruhebildschirm soll neben der Uhr zeigen, was heute ansteht. Es liegt noch im Projekt von Elektra, das Küchen-Display hat kein eigenes." },
+      { t: "18.10.", k: "Design-Gespräch", d: "Claude zeigt drei Richtungen als Entwurf. Ich wähle C: zwei Karten aus mattiertem Glas vor einem Wetterbild. In 80 Minuten entstehen 19 Kommentare, jede Festlegung einzeln, oft mit dem, was verworfen wurde. Der letzte fasst alle zusammen." },
+      { t: "19.10.", k: "Umzug", d: "Das Küchen-Display bekommt ein eigenes Projekt, das Issue zieht mit um. Am Abend lege ich die Figur fest, die erscheint, wenn Elektra zuhört." },
+      { t: "29.10.", k: "Am Gerät", d: "Der Entwurf läuft zum ersten Mal auf dem 8-Zoll-Display. Seit dem 18.10. war offen, ob der Glaseffekt auf dem Raspberry Pi flüssig läuft. Gemessen: 56 Bilder pro Sekunde beim Blättern. Dabei fällt auf, dass es die Schrift aus dem Entwurf auf dem Pi nicht gibt." },
+      { t: "14.11.", k: "Frage", d: "Claude schreibt „Frage an Florian: Schrift für den Ruhebildschirm“ ins Issue, mit Vorschlag und Vergleich, und setzt das Label question." },
+      { t: "15.11.", k: "Antwort", d: "Ich wähle Hanken Grotesk anhand von Vorschaubildern. Die Festlegung steht als Kommentar im Issue, das Label ist wieder weg." },
+      { t: "15.11.", k: "Gebaut", d: "Die Termine sind auf dem Display, von mir am Gerät geprüft. Es folgen vier kleine Änderungen am selben Nachmittag, zu jeder steht eine Zeile im Issue.", on: true },
+    ]
+  : [
+      { t: "9 Oct", k: "Idea", d: "A conversation about the enclosure turns into an issue: next to the clock, the idle screen should show what is on today. It still sits in Elektra's project, the kitchen display has none of its own." },
+      { t: "18 Oct", k: "Design conversation", d: "Claude shows three directions as drafts. I pick C: two cards of frosted glass in front of a weather picture. In 80 minutes 19 comments are written, each decision on its own, often with what was rejected. The last one sums them all up." },
+      { t: "19 Oct", k: "Move", d: "The kitchen display gets its own project, and the issue moves with it. In the evening I settle on the character that appears when Elektra is listening." },
+      { t: "29 Oct", k: "On the device", d: "The draft runs on the 8-inch display for the first time. Since 18 Oct it had been open whether the glass effect runs smoothly on the Raspberry Pi. Measured: 56 frames per second while swiping. Along the way it turns out that the font from the draft does not exist on the Pi." },
+      { t: "14 Nov", k: "Question", d: "Claude writes “Frage an Florian: Schrift für den Ruhebildschirm” (a question for me about the font of the idle screen) into the issue, with a proposal and a comparison, and sets the question label." },
+      { t: "15 Nov", k: "Answer", d: "I pick Hanken Grotesk from preview images. The decision is a comment in the issue, and the label is gone again." },
+      { t: "15 Nov", k: "Built", d: "The appointments are on the display, and I have checked them on the device. Four small changes follow the same afternoon, each with a line in the issue.", on: true },
+    ];
+
+const roles = de
+  ? [
+      { n: "Orchestrator", d: "Eine Sitzung auf dem Mac. Führt das Board, schreibt den Auftrag, übernimmt die fertige Änderung und rollt sie aus.", out: "Auftrag" },
+      { n: "Implementer", d: "Bekommt genau eine entschiedene Aufgabe, arbeitet in einer eigenen Kopie des Projekts und legt die Änderung als Vorschlag vor.", out: "Vorschlag" },
+      { n: "Verifier", d: "Liest den Vorschlag gegen den Code und darf nichts ändern. Stimmt, was in der Beschreibung steht?", out: "Urteil" },
+    ]
+  : [
+      { n: "Orchestrator", d: "One session on the Mac. Keeps the board, writes the brief, accepts the finished change and rolls it out.", out: "brief" },
+      { n: "Implementer", d: "Gets exactly one decided task, works in its own copy of the project and submits the change as a proposal.", out: "proposal" },
+      { n: "Verifier", d: "Reads the proposal against the code and may not change anything. Is the description true?", out: "verdict" },
+    ];
+
+const s = de
+  ? {
+      title: "Arbeitsweise",
+      desc: "Wie ich mit Claude an meinen Privatprojekten arbeite: was dabei gestört hat und wie GitHub Issues das lösen.",
+      alt: "/en/how-i-work/",
+      label: "Stand 28.11.2026",
+    }
+  : {
+      title: "How I work",
+      desc: "How I work with Claude on my private projects: what got in the way and how GitHub issues solve it.",
+      alt: "/arbeitsweise/",
+      label: "As of 28 Nov 2026",
+    };
+---
+<Base lang={lang} title={s.title} description={s.desc} alt={s.alt} current="work">
+  <header class="article-head wrap">
+    <div class="label mono">{s.label}</div>
+    <div class="body"><h1>{s.title}</h1><p>{s.desc}</p></div>
+  </header>
+  <div class="wrap"><div class="prose work">
+    {de ? (
+      <Fragment>
+        <h2>Ausgangslage</h2>
+        <p>Ich bin Java-Entwickler. Im Beruf schreibe ich den Code selbst. Privat baue ich Dinge für zu Hause: eine Rezepte-App, ein Wählscheibentelefon, das mit einer KI spricht, ein Display für die Küche. In diesen Projekten schreibt Claude den Code, ein KI-Modell von Anthropic. Ich sage, was ich haben will.</p>
+        <p>Angefangen habe ich im April 2026 mit einem Pro-Account und Zeit nur am Abend. Im Moment ist es ein Max-Account, aber nur, bis das Küchen-Display fertig ist.</p>
+
+        <h2>Was gestört hat</h2>
+        <ol>
+          <li>Die Sitzungen waren kurz. Ich muss eine Arbeit unterbrechen und an einem anderen Abend fortsetzen können. Claude weiß in einer neuen Sitzung aber nichts von der alten.</li>
+          <li>Mitten in der Arbeit kommen mir neue Ideen, und Claude findet nebenbei Fehler. Sofort lösen will ich beides nicht, weil ich den Fokus nicht verlieren will. Festgehalten werden muss es trotzdem.</li>
+          <li>Arbeiten mehrere Sitzungen gleichzeitig, kann es Überschneidungen geben.</li>
+          <li>Manchmal wird etwas anderes plötzlich interessanter, und der Fokus wandert. Programmieren ist für mich auch ein Spiel.</li>
+          <li>Ich schreibe den Code nicht mehr, aber Design und Struktur sind noch meins.</li>
+        </ol>
+
+        <h2>Was ich erwogen habe</h2>
+        <p>Zuerst dachte ich an einen Wissensgraphen mit Graphify oder an ein Wiki aus Markdown-Dateien. Graphify liest ein Projekt und baut daraus einen Graphen, den Claude abfragen kann, damit es nicht in jeder Sitzung alle Dateien neu lesen muss. Bei mir wird das nicht gebraucht: Die Projekte sind klein genug, dass Claude sie direkt lesen kann.</p>
+        <p>Dazu kam eine Frage aus dem Beruf, wo ich in einem Team arbeite: Wie teilt man so etwas mit anderen? Ich habe aufgeschrieben, was ich habe: das Dateisystem auf dem Mac, eine Datenbank bei Railway und GitHub. GitHub hat Issues.</p>
+
+        <h2>„Mach daraus ein Issue“</h2>
+        <p>Ein Issue ist ein Zettel am Projekt: ein Titel, ein Text, darunter Kommentare. Kommt mir mitten in der Arbeit eine Idee oder findet Claude einen Fehler, sage ich: „Mach daraus ein Issue und lass uns weiterarbeiten.“ Seit dem 15. November legt Claude solche Funde von sich aus an und nennt mir am Ende die Links.</p>
+        <p>Im Issue stehen das Problem, die Messung dazu, meine Entscheidung mit Datum und Begründung und am Ende das Ergebnis. Eine neue Sitzung liest das Issue und weiß, wo die alte aufgehört hat. Seit dem 19. August sind so 363 Issues entstanden, 92 davon sind offen.</p>
+
+        <h2>Das Board</h2>
+        <p>Alle offenen Issues liegen als Karten auf einem Board mit acht Spalten. Neues landet in der Inbox. Ideas ist für das, was vielleicht später kommt. In Watching steht, was auf eine Erkenntnis wartet, zusammen mit dem Auslöser, der die Karte wieder herausholt. Im Backlog fehlt noch eine Entscheidung von mir. Ready heißt: klar genug zum Anfangen.</p>
+      </Fragment>
+    ) : (
+      <Fragment>
+        <h2>Where I started</h2>
+        <p>I am a Java developer. At work I write the code myself. In my spare time I build things for our home: a recipe app, a rotary phone that talks to an AI, a display for the kitchen. In these projects Claude writes the code, an AI model made by Anthropic. I say what I want.</p>
+        <p>I started in April 2026 with a Pro account and time only in the evenings. Right now it is a Max account, but only until the kitchen display is finished.</p>
+
+        <h2>What got in the way</h2>
+        <ol>
+          <li>The sessions were short. I have to be able to interrupt a piece of work and pick it up on another evening. But in a new session Claude knows nothing about the old one.</li>
+          <li>In the middle of the work I get new ideas, and Claude finds bugs along the way. I do not want to solve either right away, because I do not want to lose focus. They still have to be written down.</li>
+          <li>When several sessions work at the same time, they can overlap.</li>
+          <li>Sometimes something else suddenly gets more interesting, and the focus drifts. Programming is also a game for me.</li>
+          <li>I no longer write the code, but design and structure are still mine.</li>
+        </ol>
+
+        <h2>What I considered</h2>
+        <p>My first thought was a knowledge graph with Graphify, or a wiki made of Markdown files. Graphify reads a project and builds a graph Claude can query, so it does not have to read every file again in each session. I do not need that here: the projects are small enough for Claude to read them directly.</p>
+        <p>There was also a question from my job, where I work in a team: how do you share something like this with others? I wrote down what I have: the file system on the Mac, a database at Railway, and GitHub. GitHub has issues.</p>
+
+        <h2>“Turn that into an issue”</h2>
+        <p>An issue is a note attached to the project: a title, a text, comments below. When I get an idea in the middle of the work, or Claude finds a bug, I say: “Turn that into an issue and let's keep going.” Since 15 November Claude files such findings on its own and gives me the links at the end.</p>
+        <p>The issue holds the problem, the measurement, my decision with date and reason, and at the end the result. A new session reads the issue and knows where the old one stopped. Since 19 August that has added up to 363 issues, 92 of them open.</p>
+
+        <h2>The board</h2>
+        <p>All open issues sit as cards on a board with eight columns. New things land in the inbox. Ideas is for what might come later. Watching holds what is waiting for information, together with the trigger that brings the card back. In the backlog a decision of mine is still missing. Ready means clear enough to start.</p>
+      </Fragment>
+    )}
+
+    <figure class="fig">
+      <ol class="board">
+        {board.map((x) => (
+          <li class:list={{ on: x.on }}>
+            <span class="mono">{x.n}</span>
+            <strong>{x.c}</strong>
+            <span class="d">{x.d}</span>
+          </li>
+        ))}
+      </ol>
+      <figcaption>{de ? "210 Karten am 28. November 2026. Gebaut wird nur, was in Ready steht." : "210 cards on 28 November 2026. Only what is in Ready gets built."}</figcaption>
+    </figure>
+
+    {de ? (
+      <Fragment>
+        <p>Zwei Etiketten kommen dazu: <code>bug</code> für Fehler und <code>question</code>, wenn Claude eine Antwort von mir braucht. Jede Karte hat außerdem ein Feld namens Autonomy. Es sagt, ob Claude die Aufgabe allein erledigen darf. Claude schlägt einen Wert mit Begründung vor und setzt ihn erst, wenn ich zugestimmt habe.</p>
+      </Fragment>
+    ) : (
+      <Fragment>
+        <p>There are two labels on top: <code>bug</code> for defects and <code>question</code> when Claude needs an answer from me. Every card also has a field called Autonomy. It says whether Claude may do the task alone. Claude proposes a value with a reason and sets it only once I have agreed.</p>
+      </Fragment>
+    )}
+
+    <figure class="fig">
+      <dl class="auto">
+        {autonomy.map((x) => (
+          <div>
+            <dt><code>{x.n}</code></dt>
+            <dd>{x.d}</dd>
+            <dd class="mono">{x.w}</dd>
+          </div>
+        ))}
+      </dl>
+    </figure>
+
+    {de ? (
+      <Fragment>
+        <h2>Ein Tag</h2>
+        <p>Ich starte den Tag in der Regel mit zwei Wörtern: „Nächste Session“. Die Sitzung, die das Board führt, liest dann ihre Übergabe-Notiz. Ich nenne diese Sitzung den Orchestrator.</p>
+        <p>Die Übergabe-Notiz ist eine Textdatei im Gedächtnis von Claude, die am Ende jeder Sitzung einen neuen Eintrag bekommt: Datum, was gebaut und ausgerollt ist, was ungeprüft blieb, was bei mir liegt und was als Nächstes dran wäre, jeweils mit der Nummer des Issues. Einzelheiten stehen im Issue, die Notiz sagt nur, wo es weitergeht. Einträge, die älter als etwa eine Woche sind, wandern in ein Archiv, damit die Datei kurz bleibt.</p>
+        <p>Danach gehen wir die Inbox durch: Claude schlägt für jede Karte Spalte, Priorität und Autonomy vor, ich entscheide.</p>
+        <figure>
+          <a href={naechste.src}><Image src={naechste} alt="Die Claude-App nach „Nächste Session“: links der Bericht mit „Was auf dich wartet“ und der ersten Karte aus der Inbox, rechts ein Diagramm mit Claude in der Mitte und Knoten für Modell, Agenten, Terminal und Netzwerk" widths={[640, 960, naechste.width]} sizes="(max-width: 760px) 100vw, 720px" /></a>
+          <figcaption>Ein Morgen nach „Nächste Session“: links der Bericht und die erste Karte aus der Inbox, rechts zeigt <a href="https://github.com/alexeyw/lot-map">lot-map</a> von alexeyw, was Claude gerade tut.</figcaption>
+        </figure>
+        <p>Ist eine Karte in Ready, kann gebaut werden. Der Orchestrator vergibt den Auftrag. Wer den Code schreibt, prüft ihn nicht, und wer prüft, ändert nichts.</p>
+      </Fragment>
+    ) : (
+      <Fragment>
+        <h2>A day</h2>
+        <p>I usually start the day with two words: “Next session”. The session that keeps the board then reads its handover note. I call this session the orchestrator.</p>
+        <p>The handover note is a text file in Claude's memory that gets a new entry at the end of every session: the date, what was built and rolled out, what was left unchecked, what is waiting for me and what would come next, each with the issue number. The details are in the issue, the note only says where to continue. Entries older than about a week move to an archive so the file stays short.</p>
+        <p>After that we go through the inbox: Claude proposes a column, a priority and an Autonomy value for each card, I decide.</p>
+        <figure>
+          <a href={naechste.src}><Image src={naechste} alt="The Claude app after “Next session”, in German: on the left the report with what is waiting for me and the first card from the inbox, on the right a diagram with Claude in the middle and nodes for model, agents, terminal and network" widths={[640, 960, naechste.width]} sizes="(max-width: 760px) 100vw, 720px" /></a>
+          <figcaption>A morning after “Next session”: on the left the report and the first card from the inbox, on the right <a href="https://github.com/alexeyw/lot-map">lot-map</a> by alexeyw shows what Claude is doing.</figcaption>
+        </figure>
+        <p>Once a card is in Ready, it can be built. The orchestrator hands out the task. Whoever writes the code does not check it, and whoever checks changes nothing.</p>
+      </Fragment>
+    )}
+
+    <figure class="fig">
+      <ol class="roles">
+        {roles.map((x) => (
+          <li>
+            <strong>{x.n}</strong>
+            <span>{x.d}</span>
+            <span class="mono out">{x.out} →</span>
+          </li>
+        ))}
+      </ol>
+      <figcaption>{de ? "Drei Claude-Sitzungen mit getrennten Aufgaben. Das Urteil geht zurück an den Orchestrator." : "Three Claude sessions with separate jobs. The verdict goes back to the orchestrator."}</figcaption>
+    </figure>
+
+    {de ? (
+      <Fragment>
+        <p>Den Verifier gibt es, weil Claude sich überzeugend irren kann. Ein Issue behauptete einmal, eine Sicherheitsprüfung fehle. Sie war längst da, gebaut wurde sie trotzdem ein zweites Mal und musste wieder raus.</p>
+        <h2>Ein Issue über fünf Wochen</h2>
+        <p>Das Issue zum Ruhebildschirm des Küchen-Displays ist seit dem 9. Oktober offen und hat 38 Kommentare. Claude schreibt sie über mein GitHub-Konto, deshalb steht mein Name darüber.</p>
+      </Fragment>
+    ) : (
+      <Fragment>
+        <p>The verifier exists because Claude can be convincingly wrong. An issue once claimed a security check was missing. It had been there for a long time, was built a second time anyway and had to be removed again.</p>
+        <h2>One issue over five weeks</h2>
+        <p>The issue for the idle screen of the kitchen display has been open since 9 October and has 38 comments. Claude writes them through my GitHub account, which is why my name is on top.</p>
+      </Fragment>
+    )}
+
+    <figure>
+      <Image
+        src={entwurfC}
+        alt={de
+          ? "Entwurf des Ruhebildschirms: links eine Glaskarte mit Uhrzeit 17:42, Datum und zwei Terminen, rechts eine Karte mit dem Wetter, dahinter ein Abendhimmel"
+          : "Draft of the idle screen: on the left a glass card with the time 17:42, the date and two appointments, on the right a card with the weather, an evening sky behind them"}
+        widths={[640, 960, entwurfC.width]}
+        sizes="(max-width: 760px) 100vw, 720px"
+      />
+      <figcaption>{de ? "Entwurf C des Ruhebildschirms. Namen und Termine sind erfunden." : "Draft C of the idle screen. Names and appointments are made up."}</figcaption>
+    </figure>
+
+    <figure class="fig">
+      <ol class="steps">
+        {steps.map((x) => (
+          <li class:list={{ on: x.on }}>
+            <time class="mono">{x.t}</time>
+            <div><strong>{x.k}</strong><span>{x.d}</span></div>
+          </li>
+        ))}
+      </ol>
+      <figcaption>
+        <a href={issue}>kuechen-display#15</a>{de ? ", 9. Oktober bis 15. November 2026. Das Projekt ist öffentlich, dort steht alles im Wortlaut." : ", 9 October to 15 November 2026. The project is public, the full wording is there."}
+      </figcaption>
+    </figure>
+
+    <figure>
+      <a href={issue + "#issuecomment-6883363195"}>
+      <Image
+        src={frage}
+        alt={de
+          ? "Kommentar im Issue auf GitHub mit der Überschrift „Frage an Florian: Schrift für den Ruhebildschirm“, darunter Vorschlag und Entscheidungsfrage"
+          : "Comment in the issue on GitHub, in German, headed “Frage an Florian: Schrift für den Ruhebildschirm”, with a proposal and the question to decide below"}
+        widths={[640, 960, frage.width]}
+        sizes="(max-width: 760px) 100vw, 720px"
+      />
+      </a>
+      <figcaption>{de ? "Die Frage vom 14. November. Die Antwort kam am nächsten Morgen." : "The question from 14 November. The answer came the next morning."}</figcaption>
+    </figure>
+
+    {de ? (
+      <Fragment>
+        <p>Es geht auch kürzer. Am 22. November habe ich am Küchen-Display zum ersten Mal die Termine vom Handy aus entsperrt, und es dauerte bis zu zwei Minuten. Elf Minuten nach dem Anlegen des Issues war die Änderung geprüft, ausgerollt, am Gerät gemessen und die Sache entschieden: <a href={issue107}>kuechen-display#107</a>.</p>
+        <h2>Was aus den fünf Punkten wurde</h2>
+        <ol>
+          <li>Unterbrechen geht, weil der Stand im Issue und in der Übergabe-Notiz steht.</li>
+          <li>Ideen und Funde werden ein Issue in der Inbox, und die Arbeit geht weiter.</li>
+          <li>Die Spalte In Progress zeigt, woran gerade gearbeitet wird, und jeder Implementer hat seine eigene Kopie des Projekts.</li>
+          <li>Was plötzlich interessanter wird, kommt als Karte nach Ideas und geht nicht verloren.</li>
+          <li>Eine Karte kommt erst nach Ready, wenn ich entschieden habe. Oberflächen bespreche ich vorher als Entwurf.</li>
+        </ol>
+        <h2>Und im Team</h2>
+        <p>Die Frage aus dem Beruf hat inzwischen eine erste Antwort. Im Team haben wir zwei Issue-Typen angelegt, Findings und Improvements, mit einem einfacheren Ablauf als hier. Unter Umständen wird aus so einem Issue ein Ticket in Jira.</p>
+        <h2>Wie es dazu kam</h2>
+        <ul>
+          <li><a href={post("erst-spec-dann-plan")}>21.04. Superpowers: Spec und Plan vor dem Code</a></li>
+          <li><a href={post("ein-board-eine-regeldatei")}>27.09. Ein gemeinsames Board und gemeinsame Regeln für sechs Repos</a></li>
+          <li><a href={post("dashboard-fuer-pull-requests")}>28.09. Ein Dashboard für Pull Requests</a></li>
+        </ul>
+      </Fragment>
+    ) : (
+      <Fragment>
+        <p>It can be shorter too. On 22 November I unlocked the appointments on the kitchen display from my phone for the first time, and it took up to two minutes. Eleven minutes after the issue was created, the change was checked, rolled out, measured on the device and the matter decided: <a href={issue107}>kuechen-display#107</a>.</p>
+        <h2>What became of the five points</h2>
+        <ol>
+          <li>Interrupting works because the state is in the issue and in the handover note.</li>
+          <li>Ideas and findings become an issue in the inbox, and the work goes on.</li>
+          <li>The In Progress column shows what is being worked on, and every implementer has its own copy of the project.</li>
+          <li>Whatever suddenly gets more interesting goes to Ideas as a card and is not lost.</li>
+          <li>A card only moves to Ready once I have decided. Interfaces I discuss as a draft first.</li>
+        </ol>
+        <h2>And in a team</h2>
+        <p>The question from my job now has a first answer. In the team we set up two issue types, findings and improvements, with a simpler workflow than this one. In some cases such an issue becomes a ticket in Jira.</p>
+        <h2>How it got here</h2>
+        <ul>
+          <li><a href={post("erst-spec-dann-plan")}>21 Apr: Superpowers, a spec and a plan before the code</a></li>
+          <li><a href={post("ein-board-eine-regeldatei")}>27 Sep: A shared board and shared rules for six repos</a></li>
+          <li><a href={post("dashboard-fuer-pull-requests")}>28 Sep: A dashboard for pull requests</a></li>
+        </ul>
+      </Fragment>
+    )}
+  </div></div>
+</Base>
