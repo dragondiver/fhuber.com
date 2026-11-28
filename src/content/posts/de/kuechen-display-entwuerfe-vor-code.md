@@ -7,7 +7,7 @@ project: kuechen-display
 
 Am 19. Oktober bekam das Küchen-Display ein eigenes Repo. Bis dahin lag die Idee als Issue im Repo von Elektra: ein 8-Zoll-Touchdisplay mit einem Raspberry Pi 5, das in der Küche zeigt, was heute ansteht.
 
-Auf dem Gerät lief an diesem Tag noch nichts. Am Abend davor hatten Claude und ich den Ruhebildschirm besprochen. Claude zeigte drei Richtungen als HTML-Entwurf, ich wählte C: zwei Karten aus mattiertem Glas vor einem Wetterbild. Nach 80 Minuten standen 19 Kommentare im Issue, jede Festlegung einzeln.
+Auf dem Gerät lief an diesem Tag noch nichts. Am Abend davor hatte ich mit Claude den Ruhebildschirm besprochen. Claude zeigte drei Richtungen als HTML-Entwurf, ich wählte C: zwei Karten aus mattiertem Glas vor einem Wetterbild. Nach 80 Minuten standen 19 Kommentare im Issue, jede Festlegung einzeln.
 
 Am 19. kamen die Bilder dazu. Für das Gesicht, das erscheint, wenn Elektra zuhört, zeigte Claude drei abstrakte Entwürfe. Meine Idee war eine gezeichnete Figur, und ich brachte eine Vorlage mit Pferdeschwanz mit, die ich mit ChatGPT erzeugt hatte. Claude zeichnete sie erst selbst nach. Dann erzeugte ein Skript aus der Vorlage über eine Bild-API vier Zustände: zuhören, nachdenken und sprechen mit halb und ganz offenem Mund. Diese Fassung habe ich genommen, weil sie auch farblich gut zum Ruhebildschirm passt.
 

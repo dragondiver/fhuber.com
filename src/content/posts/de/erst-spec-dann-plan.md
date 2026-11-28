@@ -2,6 +2,7 @@
 title: "Superpowers: Brainstorming, Spec, Plan und Subagents"
 description: "Die Rezepte-App entstand mit Superpowers, einem Plugin für Claude Code, das vor dem Code eine Spec und einen Plan verlangt."
 date: 2026-04-21
+project: arbeitsweise
 ---
 
 Die Rezepte-App vom 18. April kam nicht aus einem einzelnen Prompt. Ich hatte Superpowers installiert, ein Plugin für Claude Code mit festen Arbeitsschritten.

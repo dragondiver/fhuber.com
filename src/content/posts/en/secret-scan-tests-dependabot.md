@@ -2,6 +2,7 @@
 title: "Secret scan, tests in CI and Dependabot in one evening"
 description: "On 16 August four repos got the same three checks in one evening: gitleaks, tests in GitHub Actions and Dependabot with auto-merge."
 date: 2026-08-16
+project: arbeitsweise
 ---
 
 On 16 August four of my five repos got the same three checks in one evening. The fifth, the one for Elektra, got only the first that evening. Tests and Dependabot followed there in September.

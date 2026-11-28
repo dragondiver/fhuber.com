@@ -2,6 +2,7 @@
 title: "Ein gemeinsames Board und gemeinsame Regeln für sechs Repos"
 description: "Im Spätsommer waren aus einer Rezepte-App sechs Projekte geworden. Seit dem 27. September gelten in allen dieselben Regeln für Claude."
 date: 2026-09-27
+project: arbeitsweise
 ---
 
 Im September gab es sechs Repos: die Rezepte-App, das Telefon, den Heim-Agenten, den Sprachkurs, Elektra und ein Status-Display für den Schreibtisch. In jedem lag eine eigene CLAUDE.md, und jede Sitzung fing mit anderen Regeln an.

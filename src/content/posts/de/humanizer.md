@@ -2,6 +2,7 @@
 title: "Humanizer: 26 Muster gegen Texte, die nach KI klingen"
 description: "Seit dem 8. November achtet Claude bei jedem Text für mich auf eine Liste von Mustern, an denen man KI-Texte erkennt."
 date: 2026-11-08
+project: arbeitsweise
 ---
 
 Claude schreibt in meinen Projekten fast alles, was Text ist: Commits, Pull Requests, Issues, Anleitungen und die Entwürfe für diesen Blog. Gestört haben mich Texte in Slogan-Form, zum Beispiel ein Titel wie „Erst die Entwürfe, dann der Code“.

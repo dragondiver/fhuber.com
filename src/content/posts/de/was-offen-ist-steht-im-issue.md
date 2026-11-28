@@ -2,6 +2,7 @@
 title: "Offene Punkte und Entscheidungen in GitHub Issues"
 description: "Seit dem 19. August landen Reste aus Reviews, Fragen und Entscheidungen in GitHub Issues. Bis heute sind es 363."
 date: 2026-08-19
+project: arbeitsweise
 ---
 
 Bis Mitte August stand in Specs und Plänen, was gebaut wird. Was nach einem Review übrig blieb, stand im Chat einer Sitzung, und die nächste Sitzung wusste davon nichts.

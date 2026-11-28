@@ -2,6 +2,7 @@
 title: "A shared board and shared rules for six repos"
 description: "By late summer a recipe app had turned into six projects. Since 27 September the same rules for Claude apply in all of them."
 date: 2026-09-27
+project: arbeitsweise
 ---
 
 In September there were six repos: the recipe app, the phone, the home agent, the language course, Elektra and a status display for the desk. Each had a CLAUDE.md of its own, and every session started with different rules.

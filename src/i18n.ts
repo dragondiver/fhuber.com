@@ -19,6 +19,7 @@ export const t = {
     draft: "Entwurf",
     projectPage: "Projektseite",
     repoLink: "Repo auf GitHub",
+    pageLink: "Seite",
     timeline: "Chronik",
     readMore: "Weiterlesen",
     otherLang: "English",
@@ -41,6 +42,7 @@ export const t = {
     draft: "Draft",
     projectPage: "Project page",
     repoLink: "Repo on GitHub",
+    pageLink: "Page",
     timeline: "Timeline",
     readMore: "Read",
     otherLang: "Deutsch",
@@ -103,11 +105,30 @@ export const projects = [
     de: "Ein Display für die Küche mit Sprachsteuerung.",
     en: "A voice-controlled display for the kitchen.",
   },
+  // Kein Projekt, aber ein Filter wie eines: Beiträge über die Arbeitsweise. Der Pfeil führt auf die Seite dazu.
+  {
+    key: "arbeitsweise",
+    nr: "A",
+    name: "Arbeitsweise",
+    nameEn: "How I work",
+    url: null,
+    page: "work",
+    repo: null,
+    de: "Wie ich mit Claude arbeite.",
+    en: "How I work with Claude.",
+  },
 ] as const;
 
 export function projectOf(key: string | undefined) {
   const i = projects.findIndex((p) => p.key === key);
-  return i < 0 ? null : { ...projects[i], nr: `P${i + 1}` };
+  if (i < 0) return null;
+  const p = projects[i];
+  return { ...p, nr: "nr" in p ? p.nr : `P${i + 1}` };
+}
+
+// Name eines Eintrags der Projektliste in der Sprache der Seite.
+export function nameOf(p: { name: string; nameEn?: string }, lang: Lang) {
+  return lang === "en" && p.nameEn ? p.nameEn : p.name;
 }
 
 export const paths = {

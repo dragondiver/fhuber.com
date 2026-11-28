@@ -2,6 +2,7 @@
 title: "Secret-Scan, Tests in CI und Dependabot an einem Abend"
 description: "Am 16. August bekamen vier Repos an einem Abend dieselben drei Prüfungen: gitleaks, Tests in GitHub Actions und Dependabot mit Auto-Merge."
 date: 2026-08-16
+project: arbeitsweise
 ---
 
 Am 16. August bekamen vier meiner fünf Repos an einem Abend dieselben drei Prüfungen. Das fünfte, das von Elektra, bekam an dem Abend nur die erste. Tests und Dependabot folgten dort im September.

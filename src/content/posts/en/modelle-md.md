@@ -2,6 +2,7 @@
 title: "MODELLE.md: which AI model runs where"
 description: "Since 1 November every repo with AI calls has a table that says which AI model runs in which place and for what, in the code and on the device."
 date: 2026-11-01
+project: arbeitsweise
 ---
 
 In almost every one of my projects the code calls AI models: for the conversation on the phone, for recipe suggestions, for a web search in the middle of a conversation.

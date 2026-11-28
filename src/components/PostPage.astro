@@ -1,7 +1,7 @@
 ---
 import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
-import { t, paths, projectOf, formatDate, shortDate, type Lang } from "../i18n";
+import { t, paths, projectOf, nameOf, formatDate, shortDate, type Lang } from "../i18n";
 import { postsFor, slugOf, type Post } from "../posts";
 
 interface Props { lang: Lang; post: Post }
@@ -31,7 +31,7 @@ const scale = pos[pos.length - 1] > 100 ? 100 / pos[pos.length - 1] : 1;
 <Base lang={lang} title={post.data.title} description={post.data.description} alt={paths[other].post(slug)} current="posts">
   <article>
     <header class="article-head wrap">
-      <div class="label mono"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>{project && <><br /><a href={`${paths[lang].home}#p-${project.key}`}>{project.nr} {project.name}</a></>}</div>
+      <div class="label mono"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>{project && <><br /><a href={`${paths[lang].home}#p-${project.key}`}>{project.nr} {nameOf(project, lang)}</a></>}</div>
       <div class="body">
         <h1>{post.data.title}</h1>
         <p>{post.data.description}</p>

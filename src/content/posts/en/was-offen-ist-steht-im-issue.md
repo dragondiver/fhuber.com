@@ -2,6 +2,7 @@
 title: "Open points and decisions in GitHub issues"
 description: "Since August 19, leftovers from reviews, questions and decisions go into GitHub issues. There are 363 of them so far."
 date: 2026-08-19
+project: arbeitsweise
 ---
 
 Until mid-August, specs and plans said what would be built. What was left over after a review sat in the chat of one session, and the next session knew nothing about it.

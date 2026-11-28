@@ -2,6 +2,7 @@
 title: "Humanizer: 26 patterns against text that sounds like AI"
 description: "Since 8 November Claude watches every text it writes for me for a list of patterns that give AI writing away."
 date: 2026-11-08
+project: arbeitsweise
 ---
 
 In my projects Claude writes almost everything that is text: commits, pull requests, issues, how-to documents and the drafts for this blog. What bothered me were texts in slogan form, for example a title like “Drafts first, then the code”.

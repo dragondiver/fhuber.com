@@ -2,6 +2,7 @@
 title: "MODELLE.md: welches KI-Modell wo läuft"
 description: "Seit dem 1. November hat jedes Repo mit KI-Aufrufen eine Tabelle, die sagt, welches KI-Modell an welcher Stelle wofür läuft, im Code und auf dem Gerät."
 date: 2026-11-01
+project: arbeitsweise
 ---
 
 In fast jedem meiner Projekte ruft der Code KI-Modelle auf: für das Gespräch am Telefon, für Rezeptvorschläge, für die Websuche mitten im Gespräch.

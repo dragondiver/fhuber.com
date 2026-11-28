@@ -7,7 +7,7 @@ project: kuechen-display
 
 On 19 October the kitchen display got its own repo. Until then the idea had been an issue in Elektra's repo: an 8-inch touch display with a Raspberry Pi 5 that shows in the kitchen what is on today.
 
-Nothing ran on the device that day. The evening before, Claude and I had talked through the idle screen. Claude showed three directions as HTML drafts, and I picked C: two cards of frosted glass in front of a weather picture. After 80 minutes there were 19 comments in the issue, each decision on its own.
+Nothing ran on the device that day. The evening before, I had talked through the idle screen with Claude. Claude showed three directions as HTML drafts, and I picked C: two cards of frosted glass in front of a weather picture. After 80 minutes there were 19 comments in the issue, each decision on its own.
 
 On the 19th the pictures were added. For the face that appears when Elektra is listening, Claude showed three abstract drafts. My idea was a drawn character, and I brought a template with a ponytail that I had generated with ChatGPT. Claude first redrew it itself. Then a script used the template and an image API to generate four states: listening, thinking, and speaking with the mouth half open and fully open. I took this version because its colours also go well with the idle screen.
 
