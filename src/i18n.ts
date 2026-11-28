@@ -8,8 +8,8 @@ export const t = {
     htmlLang: "de",
     name: "Florian Huber",
     nav: { posts: "Beiträge", projects: "Projekte", about: "Über mich" },
-    // TEXT: Startseite, Überschrift und ein, zwei Sätze darunter
-    heroTitle: "Florian Huber",
+    // TEXT: Platzhalter vom 28.11.2026, Florian schreibt die Zeile noch selbst.
+    heroTitle: "Meine Projekte und wie ich arbeite",
     heroText: "Hier schreibe ich über meine Projekte und darüber, wie ich arbeite.",
     sectionPosts: "Beiträge",
     sectionProjects: "Projekte",
@@ -28,7 +28,7 @@ export const t = {
     htmlLang: "en",
     name: "Florian Huber",
     nav: { posts: "Posts", projects: "Projects", about: "About" },
-    heroTitle: "Florian Huber",
+    heroTitle: "My projects and how I work",
     heroText: "I write about my projects and about how I work.",
     sectionPosts: "Posts",
     sectionProjects: "Projects",

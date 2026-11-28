@@ -11,16 +11,14 @@ const posts = await postsFor(lang);
 ---
 <Base lang={lang} alt={paths[other].home} description={s.heroText}>
   <section class="hero wrap">
-    <div class="label mono">fhuber.com</div>
     <div class="body">
       <h1>{s.heroTitle}</h1>
-      <p>{s.heroText}</p>
     </div>
   </section>
 
   <div class="wrap home">
     <section class="posts" id="beitraege" aria-labelledby="h-posts">
-      <h2 id="h-posts" class="section-label mono">01 — {s.sectionPosts}</h2>
+      <h2 id="h-posts" class="section-label mono">{s.sectionPosts}</h2>
       {posts.length === 0 && <p>{s.noPosts}</p>}
       {posts.map((post) => {
         const project = projectOf(post.data.project);
@@ -41,7 +39,7 @@ const posts = await postsFor(lang);
     </section>
 
     <aside class="legend" id="projekte" aria-labelledby="h-projects">
-      <h2 id="h-projects" class="section-label mono">02 — {s.sectionProjects}</h2>
+      <h2 id="h-projects" class="section-label mono">{s.sectionProjects}</h2>
       <ol>
         {projects.map((p, i) => {
           const inner = (
