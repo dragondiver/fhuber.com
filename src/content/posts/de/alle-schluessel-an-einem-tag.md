@@ -1,6 +1,6 @@
 ---
 title: "Alle Schlüssel an einem Tag"
-description: "Nach einem Vorfall bei Railway habe ich am 22. Oktober jedes Geheimnis getauscht, das dort lag. Die Liste war länger, als ich dachte."
+description: "Nach einem Vorfall bei Railway habe ich am 22. Oktober jedes Geheimnis getauscht, das dort lag: sechs Schlüssel und drei Datenbank-Passwörter."
 date: 2026-10-22
 ---
 

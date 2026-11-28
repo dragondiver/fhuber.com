@@ -1,6 +1,6 @@
 ---
 title: "Every key in one day"
-description: "After an incident at Railway I replaced every secret stored there on 22 October. The list was longer than I thought."
+description: "After an incident at Railway I replaced every secret stored there on 22 October: six keys and three database passwords."
 date: 2026-10-22
 ---
 

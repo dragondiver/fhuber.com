@@ -8,7 +8,7 @@ Im September gab es sechs Repos: die Rezepte-App, das Telefon, den Heim-Agenten,
 
 Seit dem 22. August laufen alle offenen Issues in einem GitHub-Project mit acht Spalten von Inbox bis Done. Jede Karte hat ein Feld namens Autonomy. `Autonomous` heißt, ein Agent kann die Aufgabe in einer Sitzung abschließen und das Ergebnis lässt sich prüfen. `Supervised` heißt, es gibt eine Weggabelung oder eine Wirkung nach außen, etwa ein Deploy. `Human-only` sind Handgriffe am Gerät und Abwägungen, die ich treffe. Ohne mich umgesetzt wird nur, was in `Ready` steht und `Autonomous` ist.
 
-Am 27. September kam die gemeinsame Regeldatei dazu. Sie liegt an einer Stelle, und ein Skript verteilt sie als Draft-PR in jedes Repo. Die erste Regel darin lautet: jede Behauptung am Code prüfen, bevor daraus Arbeit wird. Sie hat einen Anlass. Ein Issue hatte behauptet, der Secret-Scan laufe nur als Git-Hook. Den Workflow dafür gab es längst, der zweite landete trotzdem in `main` und musste wieder raus.
+Am 27. September kam die gemeinsame Regeldatei dazu. Sie liegt an einer Stelle, und ein Skript verteilt sie als Draft-PR in jedes Repo. Die erste Regel darin lautet: jede Behauptung am Code prüfen, bevor daraus Arbeit wird. Der Anlass war ein Issue, das behauptete, der Secret-Scan laufe nur als Git-Hook. Den Workflow dafür gab es längst, der zweite landete trotzdem in `main` und musste wieder raus.
 
 Die Arbeit teilt sich seitdem auf drei Rollen. Eine Sitzung auf dem Mac besitzt das Board und mergt. Ein Implementer-Agent bekommt genau eine entschiedene Aufgabe, arbeitet in einem eigenen Worktree und öffnet einen Draft-PR. Ein Verifier liest den PR gegen den Code und darf nichts ändern.
 
