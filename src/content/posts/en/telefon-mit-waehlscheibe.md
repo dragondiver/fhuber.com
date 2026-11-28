@@ -1,12 +1,12 @@
 ---
 title: "A rotary phone for the AI"
-description: "On 2 June the second project began: a FeTAp 611 on which you phone a speech model. By the evening it was putting items on the shopping list."
+description: "A FeTAp 611 from the classifieds, the OpenAI Realtime API and, on the first evening, a tool for the shopping list."
 date: 2026-06-02
 ---
 
 On 2 June the second project began, an old rotary phone (a FeTAp 611, the standard West German desk phone) on which you talk to an AI. It is based on the KI-Telefon project from Make magazine 2/26: lift the receiver, hear the dial tone, dial a digit, and one of nine characters answers. I found the phone on Kleinanzeigen, a classifieds site, and bought it.
 
-![The opened FeTAp 611 on the desk: bell, dial and circuit board in the orange case, with receiver and cover next to it](../de/telefon-mit-waehlscheibe-offen.jpg)
+![The opened FeTAp 611 on the desk: bell, dial and circuit board in the orange case, with the removed cover on the right](../de/telefon-mit-waehlscheibe-offen.jpg)
 
 Spec and plan were written in the morning, then Claude Code built the skeleton in an hour. It is Python with asyncio: a WebSocket session to the OpenAI Realtime API, audio through sounddevice as PCM16 mono at 24 kHz. That is the API's own format, so there is no resampling. Hook switch and dial are protocols with two implementations each. On the Mac the space bar is the receiver and the number keys are the dial; on the Raspberry Pi, GPIO 5 and GPIO 26 followed six days later.
 

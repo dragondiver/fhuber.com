@@ -1,6 +1,6 @@
 ---
 title: "A recipe app in two hours"
-description: "On 18 April I let Claude write a whole program for the first time. Three evenings later it was online."
+description: "My first try at vibe coding: Claude Code builds a recipe manager, and three evenings later it is online."
 date: 2026-04-18
 ---
 

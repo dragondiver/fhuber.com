@@ -1,6 +1,6 @@
 ---
 title: "Rezepte importieren, und Tests, die Claude selbst fährt"
-description: "Am 3. Mai lernte mise-en-place, Rezepte von Webseiten und aus PDFs zu lesen. Am selben Tag kamen Ende-zu-Ende-Tests dazu."
+description: "Import von Webseiten und aus PDFs, dazu Playwright-Tests mit einer eigenen Anmeldung für Testläufe."
 date: 2026-05-03
 ---
 

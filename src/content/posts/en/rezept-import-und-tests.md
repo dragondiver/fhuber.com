@@ -1,6 +1,6 @@
 ---
 title: "Importing recipes, and tests Claude runs itself"
-description: "On 3 May mise-en-place learned to read recipes from websites and PDFs. End-to-end tests arrived the same day."
+description: "Import from websites and PDFs, plus Playwright tests with a login route of their own."
 date: 2026-05-03
 ---
 
