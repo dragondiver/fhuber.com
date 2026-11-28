@@ -1,5 +1,5 @@
 ---
-title: "Kitchen display: drafts first, then the code"
+title: "Kitchen display: its own repo, drafts for the character and the weather pictures"
 description: "On 19 October the kitchen display got its own repo. The first day produced drafts, a character and six weather pictures, but nothing that runs on the device."
 date: 2026-10-19
 project: kuechen-display

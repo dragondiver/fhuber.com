@@ -1,5 +1,5 @@
 ---
-title: "Küchen-Display: erst die Entwürfe, dann der Code"
+title: "Küchen-Display: eigenes Repo, Entwürfe für Figur und Wetterbilder"
 description: "Am 19. Oktober bekam das Küchen-Display ein eigenes Repo. Am ersten Tag entstanden Entwürfe, eine Figur und sechs Wetterbilder, aber nichts, was auf dem Gerät läuft."
 date: 2026-10-19
 project: kuechen-display
