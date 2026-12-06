@@ -18,7 +18,7 @@ Florians Blog, Astro, öffentliches Repo. Push nach `main` veröffentlicht nach 
 ## Entwürfe und Privates
 
 - Das Repo ist öffentlich. Unveröffentlichte Entwürfe bleiben uncommittet, `draft: true` allein reicht nicht.
-- Bilder ohne Metadaten ablegen und vorher ansehen. Nichts aus den privaten Repos (mise-en-place, telefon-ai, sprachkurs, rundfunk), keine Namen von Angehörigen, nichts vom Arbeitgeber.
+- Bilder ohne Metadaten ablegen und vorher ansehen. Nichts aus den privaten Repos (telefon-ai, sprachkurs, rundfunk), keine Namen von Angehörigen, nichts vom Arbeitgeber.
 
 ## Vorschau
 
