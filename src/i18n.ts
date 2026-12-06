@@ -94,7 +94,7 @@ export const projects = [
   {
     key: "status-display",
     name: "Status-Display",
-    url: "https://github.com/dragondiver/status-display",
+    url: "https://dragondiver.github.io/status-display/projekt/",
     repo: "https://github.com/dragondiver/status-display",
     de: "Arbeitsstatus, Agenten und Pull Requests auf dem Schreibtisch.",
     en: "Work status, agents and pull requests on the desk.",
