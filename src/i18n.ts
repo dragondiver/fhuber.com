@@ -62,7 +62,7 @@ export const projects = [
   {
     key: "mise-en-place",
     name: "Mise en Place",
-    url: "https://github.com/dragondiver/mise-en-place",
+    url: "https://dragondiver.github.io/mise-en-place/projekt/",
     repo: "https://github.com/dragondiver/mise-en-place",
     de: "Rezepte und Einkaufsliste für die Familie.",
     en: "Recipes and shopping list for the family.",
