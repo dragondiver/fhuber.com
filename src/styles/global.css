@@ -85,7 +85,7 @@ a:hover { color: var(--accent-text); }
 /* Stehen bleiben nur, wenn die Liste ganz ins Fenster passt. */
 @media (min-height: 700px) and (min-width: 1001px) { .legend { position: sticky; top: 20px; } }
 .legend ol { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
-.legend li { border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; align-items: start; }
+.legend li { border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; align-items: start; align-content: start; }
 .legend label, .legend .plain { display: grid; grid-template-columns: 34px 1fr auto; column-gap: 8px; align-items: start; padding-block: 10px; min-height: 44px; }
 .legend label { cursor: pointer; }
 .legend input { position: absolute; opacity: 0; pointer-events: none; }
@@ -99,7 +99,8 @@ a:hover { color: var(--accent-text); }
 /* Ohne Beiträge: sichtbar nicht wählbar. */
 .legend .plain strong { font-weight: 400; color: var(--muted); }
 .legend .plain .what { color: var(--muted); }
-.legend .out { display: grid; place-items: center; width: 36px; min-height: 44px; margin-right: -8px; text-decoration: none; }
+/* Link zur Projektseite: eigene Zeile unter der Beschreibung, bündig mit dem Namen. */
+.legend .out { grid-column: 1 / -1; justify-self: start; margin: -6px 0 0 42px; padding-bottom: 12px; text-decoration: none; white-space: nowrap; }
 .legend .out:hover { color: var(--accent-text); }
 .legend label:hover strong { color: var(--accent-text); }
 /* Gewählt: der Punkt aus dem Kopf der Seite wandert an die Zeile. */
@@ -137,6 +138,10 @@ a:hover { color: var(--accent-text); }
   .legend label, .legend .plain { grid-template-columns: 28px 1fr auto; align-items: center; padding-block: 6px; }
   .legend li .mono { padding-top: 0; }
   .legend .desc { display: none; }
+  /* Ohne Beschreibung steht der Link rechts in der Zeile. */
+  /* Die Spalte ist in jeder Zeile gleich breit, damit die Zahlen untereinander stehen. */
+  .legend li { grid-template-columns: 1fr 136px; }
+  .legend .out { grid-column: 2; justify-self: end; align-self: center; margin: 0; padding: 0; min-height: 44px; display: grid; place-items: center; }
 }
 
 /* Beitrag */

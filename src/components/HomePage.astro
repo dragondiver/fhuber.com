@@ -61,8 +61,9 @@ const filterCss = filterable
               ) : (
                 <div class="plain">{inner}<span class="mono n">0</span></div>
               )}
-              {p.url && <a class="out mono" href={p.url} title={s.projectPage} aria-label={`${p.name}: ${s.projectPage}`}>↗</a>}
-              {"page" in p && <a class="out mono" href={paths[lang][p.page]} title={nameOf(p, lang)} aria-label={`${s.pageLink}: ${nameOf(p, lang)}`}>↗</a>}
+              {/* Nur wer eine eigene Projektseite hat, bekommt hier einen Link. Das Repo steht neben „Beiträge“, sobald das Projekt gewählt ist. */}
+              {p.url && p.url !== p.repo && <a class="out mono" href={p.url} aria-label={`${p.name}: ${s.projectPage}`}>{s.projectPage} ↗</a>}
+              {"page" in p && <a class="out mono" href={paths[lang][p.page]} aria-label={`${s.pageLink}: ${nameOf(p, lang)}`}>{s.pageLink} ↗</a>}
             </li>
           );
         })}
