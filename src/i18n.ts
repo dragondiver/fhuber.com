@@ -78,8 +78,8 @@ export const projects = [
   {
     key: "heim-agent",
     name: "Heim-Agent",
-    url: null,
-    repo: null,
+    url: "https://dragondiver.github.io/heim-agent/projekt/",
+    repo: "https://github.com/dragondiver/heim-agent",
     de: "Warteschlange und MCP-Server, über die Claude im Haus etwas erledigt.",
     en: "Queue and MCP server that let Claude get things done at home.",
   },
