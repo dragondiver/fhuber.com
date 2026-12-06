@@ -86,7 +86,7 @@ export const projects = [
   {
     key: "elektra",
     name: "Elektra",
-    url: "https://github.com/dragondiver/elektra",
+    url: "https://dragondiver.github.io/elektra/projekt/",
     repo: "https://github.com/dragondiver/elektra",
     de: "Ein Sprachgerät mit rundem Display fürs Wohnzimmer.",
     en: "A voice device with a round display for the living room.",
