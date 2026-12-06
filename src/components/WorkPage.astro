@@ -4,6 +4,8 @@
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import entwurfC from "../assets/arbeitsweise/entwurf-c.jpg";
+import boardBild from "../assets/arbeitsweise/board.png";
+import boardAusschnitt from "../assets/arbeitsweise/board-ausschnitt.png";
 import frage from "../assets/arbeitsweise/frage.png";
 import naechste from "../assets/arbeitsweise/naechste-session.png";
 import { paths, type Lang } from "../i18n";
@@ -177,6 +179,20 @@ const s = de
           </div>
         ))}
       </dl>
+    </figure>
+
+    <figure>
+      <a href={boardBild.src}>
+      <Image
+        src={boardAusschnitt}
+        alt={de
+          ? "Das Board auf GitHub, gefiltert auf das Küchen-Display: Spalte Backlog mit 13 Karten, Ready mit einer Karte zum Aktivierungswort „Elektra“, In Progress mit zwei Karten. Jede Karte zeigt Nummer, Titel, Priorität und Autonomy"
+          : "The board on GitHub, in German, filtered to the kitchen display: the Backlog column with 13 cards, Ready with one card about the wake word “Elektra”, In Progress with two cards. Each card shows its number, title, priority and Autonomy"}
+        widths={[640, boardAusschnitt.width]}
+        sizes="(max-width: 760px) 100vw, 720px"
+      />
+      </a>
+      <figcaption>{de ? "Die Karten des Küchen-Displays am 6. Dezember 2026: Backlog, Ready und In Progress. Das Bild führt zur größeren Fassung mit Ideas und Watching." : "The kitchen display's cards on 6 December 2026: Backlog, Ready and In Progress. The picture links to the larger version with Ideas and Watching."}</figcaption>
     </figure>
 
     {de ? (
