@@ -136,6 +136,10 @@ export function nameOf(p: { name: string; nameEn?: string }, lang: Lang) {
 // Seitenaufrufe zählt GoatCounter unter https://<code>.goatcounter.com (docs/goatcounter.md).
 export const goatcounter = "fhuber";
 
+// Mastodon-Profil, z. B. "https://chaos.social/@name". Gesetzt erscheint es als rel="me"
+// im Kopf und in der Fußzeile, damit Mastodon fhuber.com als bestätigt anzeigt.
+export const mastodon: string | null = null;
+
 export const paths = {
   de: { home: "/", post: (slug: string) => `/blog/${slug}/`, about: "/ueber/", work: "/arbeitsweise/", privacy: "/datenschutz/" },
   en: { home: "/en/", post: (slug: string) => `/en/blog/${slug}/`, about: "/en/about/", work: "/en/how-i-work/", privacy: "/en/privacy/" },
