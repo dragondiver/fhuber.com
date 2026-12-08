@@ -71,7 +71,7 @@ const ogImage = new URL("/og.png", Astro.site);
     <footer class="site-foot">
       <div class="wrap mono">
         <span>© {new Date().getFullYear()} {s.name} · {s.footer}</span>
-        <span><a href={rss}>RSS</a> · <a href="https://github.com/dragondiver">GitHub</a> · {mastodon && <><a rel="me" href={mastodon}>Mastodon</a> · </>}<a href={paths[lang].privacy}>{s.privacy}</a></span>
+        <span><a href={rss}>RSS</a> · <a href="https://github.com/dragondiver">GitHub</a> · {mastodon && <><a rel="me" href={mastodon}>Mastodon</a> · </>}<a href={paths[lang].imprint}>{s.imprint}</a> · <a href={paths[lang].privacy}>{s.privacy}</a></span>
       </div>
     </footer>
   </body>

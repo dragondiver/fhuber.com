@@ -26,6 +26,7 @@ export const t = {
     allPosts: "Alle Beiträge",
     footer: "Kornwestheim",
     privacy: "Datenschutz",
+    imprint: "Impressum",
     rssTitle: "Florian Huber",
     rssDescription: "Beiträge von Florian Huber",
   },
@@ -50,6 +51,7 @@ export const t = {
     allPosts: "All posts",
     footer: "Kornwestheim, Germany",
     privacy: "Privacy",
+    imprint: "Imprint",
     rssTitle: "Florian Huber",
     rssDescription: "Posts by Florian Huber",
   },
@@ -140,9 +142,24 @@ export const goatcounter = "fhuber";
 // im Kopf und in der Fußzeile, damit Mastodon fhuber.com als bestätigt anzeigt.
 export const mastodon: string | null = null;
 
+// Angaben fürs Impressum, an einer Stelle für beide Sprachen.
+export const imprint = {
+  name: "Florian Huber",
+  street: "Nebraskastr. 8",
+  city: "70806 Kornwestheim",
+  mail: "kontakt@fhuber.com",
+};
+
+// Mail-Adresse als HTML-Entitäten: Leser sehen und kopieren sie normal,
+// einfache Adress-Sammler finden kein @ im Quelltext.
+export function mailLink(mail: string) {
+  const enc = (t: string) => [...t].map((c) => `&#${c.codePointAt(0)};`).join("");
+  return `<a href="${enc("mailto:" + mail)}">${enc(mail)}</a>`;
+}
+
 export const paths = {
-  de: { home: "/", post: (slug: string) => `/blog/${slug}/`, about: "/ueber/", work: "/arbeitsweise/", privacy: "/datenschutz/" },
-  en: { home: "/en/", post: (slug: string) => `/en/blog/${slug}/`, about: "/en/about/", work: "/en/how-i-work/", privacy: "/en/privacy/" },
+  de: { home: "/", post: (slug: string) => `/blog/${slug}/`, about: "/ueber/", work: "/arbeitsweise/", privacy: "/datenschutz/", imprint: "/impressum/" },
+  en: { home: "/en/", post: (slug: string) => `/en/blog/${slug}/`, about: "/en/about/", work: "/en/how-i-work/", privacy: "/en/privacy/", imprint: "/en/imprint/" },
 };
 
 export function formatDate(d: Date, lang: Lang) {
