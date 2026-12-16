@@ -29,7 +29,7 @@ There are three ways to switch it off:
 
 For “Timer aus” a second Vosk recogniser on the Pi listens, but only while the alarm rings. It has its own very small grammar. Only “Timer aus” or “aus” on its own counts. “Aus” in the middle of a sentence triggers nothing. While Elektra is speaking, it does not listen. The audio stays on the Pi, as it already does for “Weiter” and “Zurück”.
 
-The Elektra in the round case in the studio has no display to tap. There the bridge plays a short beep and the announcement, and after that the timer is done.
+On the Elektra in the round case in the studio there is nothing to switch off. There the bridge plays a short beep and the announcement, and after that the timer is done.
 
 ## The camera now runs all the time
 

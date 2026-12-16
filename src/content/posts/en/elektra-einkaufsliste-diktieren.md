@@ -11,7 +11,7 @@ Until now Elektra took one item at a time: “Put milk on the shopping list.” 
 
 “Elektra, Einkaufsliste” (shopping list) starts it. “Einkaufsliste machen”, “Ich sag dir, was fehlt” (I'll tell you what's missing) and “Lass uns eine Einkaufsliste erstellen” (let's make a shopping list) work too. The bridge recognises these fixed phrases itself, without a language model. It compares the text ignoring case and punctuation. A question like “Was steht auf der Einkaufsliste?” (what is on the shopping list?) does not start a dictation, and neither does a single item.
 
-Elektra says “Ich höre zu.” (I'm listening) and then goes quiet. I list what is missing, in whole sentences and in any order: “Zwei Pfund Kartoffeln, Milch, nein, Hafermilch, und sechs Eier” (two pounds of potatoes, milk, no, oat milk, and six eggs). Side conversations in the kitchen are fine. At the end I say “fertig” (done).
+Elektra says “Ich höre zu.” (I'm listening) and then goes quiet. I list what is missing, in whole sentences and in any order: “Zwei Pfund Kartoffeln, Milch, nein, Hafermilch, und sechs Eier” (two Pfund of potatoes, milk, no, oat milk, and six eggs). Side conversations in the kitchen are fine. At the end I say “fertig” (done).
 
 Elektra answers right away with “Moment, ich schau, was ich habe.” (one moment, I'll see what I have) and after a few seconds reads out:
 
@@ -29,7 +29,7 @@ On the kitchen display the list is on screen during the dictation. After each ch
 
 ## Who does what
 
-![Flow as boxes from top to bottom: microphone on the device, bridge cuts chunks of up to 7 s, gpt-transcribe, text model with name, quantity and unit, code checks unit, quantity and pounds, read-back via TTS in Elektra's voice, after “Ja” mise-en-place. From the code an arrow goes sideways to the kitchen display, where the list grows after each chunk](../de/elektra-einkaufsliste-diktieren-weg-en.png "schmal: The path of a dictation. Orange is what happens only after the check in code.")
+![Flow as boxes from top to bottom: microphone on the device, bridge cuts chunks of up to 7 s, gpt-transcribe, text model with name, quantity and unit, code checks unit, quantity and Pfund, read-back via TTS in Elektra's voice, after “Ja” mise-en-place. From the code an arrow goes sideways to the kitchen display, where the list grows after each chunk](../de/elektra-einkaufsliste-diktieren-weg-en.png "schmal: The path of a dictation. Orange is what happens only after the check in code.")
 
 While I dictate, GPT-Live, the language model behind Elektra's voice, is not involved at all. The bridge closes the session as soon as “Ich höre zu.” has been spoken and opens it again only for the read-back. Then Live listens for my answer and for changes. Live is billed by the minute, $0.05 per minute, and a session that listens for five minutes would have cost $0.25. That is more than ten times the cost of transcription.
 

@@ -86,7 +86,7 @@ After each sentence, the script waits until Elektra stops speaking and no event 
 
 ## Test cases as JSON
 
-Each test case is an entry in a JSON file. A step is `sage` or `diktat`. With `sage`, the device speaks one sentence and waits for the answer of Elektra. With `diktat`, the device dictates after the start of the dictation and says “Fertig.” at the end. Each step has checks. This test case checks the conversion of pounds:
+Each test case is an entry in a JSON file. A step is `sage` or `diktat`. With `sage`, the device speaks one sentence and waits for the answer of Elektra. With `diktat`, the device dictates after the start of the dictation and says “Fertig.” at the end. Each step has checks. This test case checks the conversion of “Pfund” (500 g):
 
 ```json
 {

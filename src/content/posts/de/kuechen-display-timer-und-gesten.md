@@ -29,7 +29,7 @@ Ausmachen geht auf drei Wegen:
 
 Für „Timer aus“ hört ein zweiter Vosk-Erkenner auf dem Pi zu, aber nur, solange der Wecker läutet. Er hat eine eigene, sehr kleine Grammatik. Es zählt nur „Timer aus“ oder „aus“ für sich allein. „Aus“ mitten in einem Satz löst nichts aus. Spricht Elektra gerade, hört er nicht zu. Der Ton bleibt dabei auf dem Pi, wie schon bei „Weiter“ und „Zurück“.
 
-Die Elektra im runden Gehäuse im Studio hat kein Display zum Antippen. Dort spielt die Bridge einen kurzen Piepton und die Ansage, danach ist der Timer erledigt.
+An der Elektra im runden Gehäuse im Studio gibt es nichts auszumachen. Dort spielt die Bridge einen kurzen Piepton und die Ansage, danach ist der Timer erledigt.
 
 ## Die Kamera läuft jetzt immer
 
