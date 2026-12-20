@@ -1,20 +1,21 @@
 # fhuber.com
 
-Florians Blog über Projekte und Arbeitsweise, auf Deutsch und Englisch.
-Statische Seite mit [Astro](https://astro.build), gehostet auf GitHub Pages.
+[Deutsche Fassung](README.de.md)
+
+Florian's blog about projects and ways of working, in German and English.
+A static site made with [Astro](https://astro.build), hosted on GitHub Pages.
 
 ```bash
 npm install
-npm run dev      # Vorschau auf http://localhost:4321, zeigt auch Entwürfe
-npm run build    # prüft Übersetzungen und baut nach dist/
+npm run dev      # preview at http://localhost:4321, also shows drafts
+npm run build    # checks translations and builds to dist/
 ```
 
-- Neuen Beitrag schreiben: [docs/beitrag-schreiben.md](docs/beitrag-schreiben.md)
-- Domain und DNS: [docs/domain.md](docs/domain.md)
-- Feste Texte (Startseite, Menü, Projekte): `src/i18n.ts`
-- Gestaltung: `src/styles/global.css` (Instrument Sans, IBM Plex Mono, Orange als einziger Akzent)
+- Write a new post: [docs/beitrag-schreiben.md](docs/beitrag-schreiben.md)
+- Domain and DNS: [docs/domain.md](docs/domain.md)
+- Fixed texts (home page, menu, projects): `src/i18n.ts`
+- Design: `src/styles/global.css` (Instrument Sans, IBM Plex Mono, orange as the only accent)
 
-Die Schriften kommen aus npm (`@fontsource…`) und werden von der Seite selbst
-ausgeliefert. Kein Aufruf zu Google Fonts, keine Cookies. Seitenaufrufe zählt
-GoatCounter, ohne Cookies und ohne IP-Adressen: [docs/goatcounter.md](docs/goatcounter.md),
-für Leser auf `/datenschutz/` und `/en/privacy/`.
+The fonts come from npm (`@fontsource…`) and the site serves them itself. No call to
+Google Fonts, no cookies. GoatCounter counts page views, without cookies and without IP addresses:
+[docs/goatcounter.md](docs/goatcounter.md), for readers on `/datenschutz/` and `/en/privacy/`.
