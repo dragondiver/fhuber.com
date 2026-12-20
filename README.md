@@ -19,3 +19,11 @@ npm run build    # checks translations and builds to dist/
 The fonts come from npm (`@fontsource…`) and the site serves them itself. No call to
 Google Fonts, no cookies. GoatCounter counts page views, without cookies and without IP addresses:
 [docs/goatcounter.md](docs/goatcounter.md) (German). The privacy pages for readers are at `/datenschutz/` (German) and `/en/privacy/` (English).
+
+## Licence
+
+The code is under the [MIT licence](LICENSE).
+
+The MIT licence does not cover the texts and images of the blog. These are © Florian Huber, all rights reserved. That means the posts and images in `src/content/` and `src/assets/`, and the texts of the pages in `src/components/` and `src/i18n.ts`.
+
+One exception: the circuit diagram `src/content/posts/de/ki-telefon-auf-dem-raspberry-pi-schaltplan.png` is by Uwe Schwöbel, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Schaltplan_FeAp611.png).
