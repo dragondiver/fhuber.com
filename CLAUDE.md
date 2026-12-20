@@ -2,6 +2,8 @@
 
 Florians Blog, Astro, öffentliches Repo. Push nach `main` veröffentlicht nach etwa einer Minute auf https://fhuber.com.
 
+README.md ist Englisch, README.de.md ist Deutsch. Eine Änderung an der einen gehört im selben PR in die andere.
+
 ## Texte
 
 - Jeder Beitrag liegt zweimal vor, `src/content/posts/de/<slug>.md` und `src/content/posts/en/<slug>.md`, mit demselben Slug. `scripts/check-translations.mjs` bricht den Build ab, wenn eine Sprache fehlt.
