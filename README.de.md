@@ -25,6 +25,6 @@ für Leser auf `/datenschutz/` und `/en/privacy/`.
 
 Der Code steht unter der [MIT-Lizenz](LICENSE).
 
-Die MIT-Lizenz gilt nicht für die Texte und Bilder des Blogs. Sie sind © Florian Huber, alle Rechte vorbehalten. Gemeint sind die Beiträge und Bilder in `src/content/` und `src/assets/` sowie die Texte der Seiten in `src/components/` und `src/i18n.ts`.
+Die MIT-Lizenz gilt nicht für die Texte und Bilder des Blogs. Sie sind © Florian Huber, alle Rechte vorbehalten. Gemeint sind die Beiträge und Bilder in `src/content/`, `src/assets/` und `public/` sowie die Texte der Seiten in `src/pages/`, `src/components/` und `src/i18n.ts`.
 
 Eine Ausnahme: Der Schaltplan `src/content/posts/de/ki-telefon-auf-dem-raspberry-pi-schaltplan.png` ist von Uwe Schwöbel, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Quelle: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Schaltplan_FeAp611.png).

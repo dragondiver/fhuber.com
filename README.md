@@ -24,6 +24,6 @@ Google Fonts, no cookies. GoatCounter counts page views, without cookies and wit
 
 The code is under the [MIT licence](LICENSE).
 
-The MIT licence does not cover the texts and images of the blog. These are © Florian Huber, all rights reserved. That means the posts and images in `src/content/` and `src/assets/`, and the texts of the pages in `src/components/` and `src/i18n.ts`.
+The MIT licence does not cover the texts and images of the blog. These are © Florian Huber, all rights reserved. That means the posts and images in `src/content/`, `src/assets/` and `public/`, and the texts of the pages in `src/pages/`, `src/components/` and `src/i18n.ts`.
 
 One exception: the circuit diagram `src/content/posts/de/ki-telefon-auf-dem-raspberry-pi-schaltplan.png` is by Uwe Schwöbel, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Schaltplan_FeAp611.png).
