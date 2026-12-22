@@ -19,7 +19,7 @@ Each step says whether it is printed, decided, a proposal or still open. The out
 
 ## The collision check
 
-A Python script builds the parts with build123d. It moves each part along its path into the housing and checks at 25 points whether it hits anything. One result is that the display has to go into the front panel before the camera does. Another is that the top slides on at an angle, parallel to the front.
+A Python script builds the parts with build123d. It moves each part along its path into the housing and checks at 25 points whether it hits anything. One result is that the display has to go into the front panel before the camera does. Another is that the speaker chambers only go in once the top is screwed on.
 
 ![The open housing lies face down on a green work mat; from above, the red chassis with its blue battery cells and the Raspberry Pi slides between the two black speaker chambers](../de/kuechen-display-aufbau-animation-chassis.jpg "The chassis with the Pi and battery slides into the housing from behind.")
 

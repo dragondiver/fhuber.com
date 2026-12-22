@@ -19,7 +19,7 @@ An jedem Schritt steht, ob er gedruckt, festgelegt, ein Vorschlag oder noch offe
 
 ## Die Kollisionsprüfung
 
-Die Teile baut ein Python-Skript mit build123d. Es schiebt jedes Teil auf seinem Weg ins Gehäuse und prüft an 25 Stellen, ob es irgendwo anstößt. Daraus ergibt sich zum Beispiel, dass das Display vor der Kamera in die Front muss und die Oberseite schräg aufgeschoben wird, parallel zur Front.
+Die Teile baut ein Python-Skript mit build123d. Es schiebt jedes Teil auf seinem Weg ins Gehäuse und prüft an 25 Stellen, ob es irgendwo anstößt. Daraus ergibt sich zum Beispiel, dass das Display vor der Kamera in die Front muss und die Lautsprecherkammern erst hineinkommen, wenn die Oberseite verschraubt ist.
 
 ![Das offene Gehäuse liegt mit der Front nach unten auf einer grünen Arbeitsmatte; von oben gleitet das rote Chassis mit den blauen Akkuzellen und dem Raspberry Pi zwischen die beiden schwarzen Lautsprecherkammern](./kuechen-display-aufbau-animation-chassis.jpg "Das Chassis mit Pi und Akku gleitet von hinten ins Gehäuse.")
 
