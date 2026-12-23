@@ -44,6 +44,10 @@ Am 28. November standen hier zehn Beiträge, und die Projekte waren weit nach un
 
 Danach wollte ich mindestens eine 5 und im Schnitt eine 4. Claude änderte die Seite, die andere Sitzung prüfte, und das Ziel hat Claude ihr nicht verraten. Nach drei weiteren Runden war es erreicht: 18, 20 und 21 Punkte, die 5 kam von Rams. Aus diesen Runden stammen der Filter nach Projekten, die Bildunterschriften und die Leiste mit allen Beiträgen am Ende jedes Eintrags.
 
+## Wenn sich die fünf widersprechen
+
+Zu jedem Urteil gehören die Streitpunkte. Bei der Skala am Küchen-Display wollte Rams streichen, solange sie keine feste Aufgabe hat. Für Ingels war sie das Beste am Entwurf. Sie ist geblieben und soll Lautstärke und Timer anzeigen. Auf der Startseite wollte Hadid meinen Namen groß, Rams störte, dass er dreimal im ersten Bildschirm stand. Jetzt steht er nur noch oben in der Leiste.
+
 ## Zwei Projektseiten
 
 Die Seite von [Mise en Place](https://dragondiver.github.io/mise-en-place/projekt/) ist auf Vorschlag des Councils wie ein Küchen-Notizbuch aufgebaut, die Liste der Funktionen sieht aus wie eine Speisekarte. Der Entwurf für den [Heim-Agenten](https://dragondiver.github.io/heim-agent/projekt/) war am Desktop etwa 17.800 Pixel lang. Das war Rams zu viel, und ich habe einen Abschnitt mit Diagramm und eine Tabelle gestrichen.

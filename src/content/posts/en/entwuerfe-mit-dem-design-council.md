@@ -44,6 +44,10 @@ On 28 November there were ten posts here, and the projects had slipped far down 
 
 After that I wanted at least one 5 and an average of 4. Claude changed the page, the other session reviewed it, and Claude did not tell it the target. It took three more rounds to get there: 18, 20 and 21 points, with the 5 coming from Rams. The project filter, the image captions and the timeline of all posts at the end of each entry come from these rounds.
 
+## When the five disagree
+
+Every verdict includes the points of disagreement. On the kitchen display, Rams wanted to remove the dial as long as it had no fixed job. For Ingels it was the best thing about the design. It stayed, and it is meant to show the volume and timers. On the home page Hadid wanted my name large, while Rams objected that it appeared three times on the first screen. Now it is only in the bar at the top.
+
 ## Two project pages
 
 At the council's suggestion, the page for [Mise en Place](https://dragondiver.github.io/mise-en-place/projekt/?lang=en) is laid out like a kitchen notebook, and its list of features looks like a menu. The draft for the [home agent](https://dragondiver.github.io/heim-agent/projekt/?lang=en) was about 17,800 pixels long on a desktop screen. That was too much for Rams, and I cut one section with a diagram and one table.
